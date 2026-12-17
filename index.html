@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timyan — Photographs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0b; --fg:#efece6; --ac:#e0372b;
+  --pad:clamp(16px,4vw,56px); --gap:clamp(8px,1.2vw,18px);
+  --serif:"Instrument Serif","Noto Serif SC",Georgia,serif;
+  --sans:"Instrument Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --zh:"Noto Serif SC","Songti SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55;
+  transition:background-color .7s ease,color .7s ease;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.zh{font-family:var(--zh);font-weight:900}
+.dim{opacity:.6}
+
+/* header: blends against whatever is under it */
+:root{--bar:60px}
+header.site{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--bar);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;
+  padding:0 var(--pad);background:var(--bg);color:var(--fg);border-bottom:1px solid color-mix(in srgb,var(--fg) 14%,transparent);
+  transition:background-color .5s ease,color .5s ease,border-color .5s ease}
+/* over a full-screen photograph (home, chapter cover): transparent, white */
+body.over header.site{background:transparent;color:#fff;border-color:transparent;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:1.5rem;line-height:1;justify-self:start}
+.brand img{height:28px;width:auto}
+body.dk .brand img,body.over .brand img{filter:invert(1)}
+nav.main{display:flex;gap:clamp(12px,2.2vw,28px);align-items:center;justify-self:end;white-space:nowrap}
+nav.main a,nav.main button{position:relative;padding:6px 0;letter-spacing:inherit;text-transform:inherit}
+nav.main [aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:currentColor}
+nav.main .soon{opacity:.4;cursor:default}
+nav.main .soon sup{font-size:.55rem;margin-left:3px}
+nav.main .sep{width:1px;height:14px;background:currentColor;opacity:.25}
+.cn{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.cn a{padding:8px 6px;font-size:.95rem;opacity:.75}.cn a:hover{opacity:1}
+.cn b{font-weight:500}
+.cm{position:fixed;z-index:60;top:calc(var(--bar) + 6px);right:var(--pad);width:min(430px,calc(100vw - 2*var(--pad)));max-height:calc(100svh - var(--bar) - 20px);overflow:auto;
+  background:#0f0f0e;color:#efece6;padding:8px;box-shadow:0 18px 60px rgba(0,0,0,.45)}
+.cm[hidden]{display:none}
+.cm a{display:grid;grid-template-columns:2rem 1fr auto;gap:10px;align-items:baseline;padding:7px 12px}
+.cm a:hover,.cm a:focus-visible{background:rgba(255,255,255,.08)}
+.cm .t{font-family:var(--display);font-weight:500;font-size:1.3rem;line-height:1.2}
+.cm .t .zh{font-size:.6em;font-weight:600;margin-left:.5em;opacity:.7}
+.cm a.cur .mono:first-child{color:var(--ac)}.cm a.cur{background:rgba(255,255,255,.05)}
+.cm .all{border-top:1px solid rgba(255,255,255,.15);margin-top:6px;padding-top:12px;display:block}
+@media(max-width:860px){nav.main .soon,nav.main .sep{display:none}}
+@media(pointer:coarse){nav.main a,nav.main button{padding:12px 0}.cn a{padding:12px 10px}.brand{padding:8px 0}.lb button.x{padding:12px 14px}
+  footer.site a,.facts a{display:inline-block;padding:13px 0;margin:-13px 0}}
+@media(max-width:380px){.cn>span{display:none}nav.main{gap:10px}}
+@media(max-width:700px){.brand span,.cn .ttl{display:none}.cn{gap:6px}nav.main{gap:12px}header.site{gap:8px}.mono{letter-spacing:.05em}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#000;color:#fff;display:block}
+.hero::after,.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%)}
+.hero .in,.cover .in{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vw,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(5rem,21vw,20rem);line-height:.78;margin:0 0 0 -.04em;letter-spacing:-.02em}
+.hero .now{text-align:right;min-width:220px}
+.hero .now b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.05;margin:6px 0}
+.hero .now .zh{font-size:.6em;margin-left:.4em;font-weight:600}
+.bars{display:flex;gap:4px;justify-content:flex-end;margin-top:12px}
+.bars i{width:22px;height:2px;background:#fff;opacity:.3}.bars i.on{opacity:1}
+
+/* statement */
+.statement{padding:clamp(72px,14vw,200px) var(--pad);display:grid;grid-template-columns:1fr minmax(0,3fr);gap:24px}
+.statement p{font-family:var(--serif);font-size:clamp(1.8rem,4.4vw,4.2rem);line-height:1.08;margin:0;max-width:22ch;letter-spacing:-.01em}
+.statement em{color:var(--ac)}
+@media(max-width:700px){.statement{grid-template-columns:1fr}}
+
+/* chapter list */
+.list{position:relative;padding:0 0 clamp(60px,10vw,140px);isolation:isolate}
+.list .pv{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:0;transition:opacity .6s ease;filter:brightness(.42) saturate(.9)}
+.list.hot .pv{opacity:1}
+.list h2{padding:0 var(--pad) 18px;margin:0;font-weight:400}
+.rowc{display:grid;grid-template-columns:3.2rem minmax(0,1fr) 12rem 9rem 5.5rem;gap:18px;align-items:baseline;
+  padding:clamp(12px,1.8vw,22px) var(--pad);border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);transition:opacity .3s,padding .4s}
+.list.hot .rowc{opacity:.35}.list.hot .rowc:hover,.list.hot .rowc:focus-visible{opacity:1;padding-left:calc(var(--pad) + 18px)}
+.rowc .t{font-family:var(--serif);font-size:clamp(2.2rem,6.2vw,5.6rem);line-height:.95;letter-spacing:-.015em}
+.rowc .t .zh{font-size:.42em;font-weight:600;margin-left:.5em;opacity:.75;letter-spacing:.05em}
+.rowc .r{text-align:right}
+@media(max-width:860px){.rowc{grid-template-columns:2.4rem 1fr}.rowc .m{grid-column:2}.rowc .r{text-align:left}}
+
+/* practice */
+.practice{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.practice>*{padding:clamp(24px,4vw,56px) var(--pad);min-height:240px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.practice>*:last-child{border-right:0}
+.practice b{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3.4rem);line-height:1}
+.practice .off b{opacity:.35;font-style:italic}
+@media(max-width:700px){.practice{grid-template-columns:1fr}.practice>*{border-right:0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);min-height:150px}}
+footer.site{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px var(--pad) 36px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+
+/* chapter */
+.cover{position:relative;height:100svh;min-height:520px;overflow:hidden;color:#fff;background:#000}
+.cover .img{position:absolute;inset:0;background-size:cover}
+.cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(4rem,14vw,13rem);line-height:.82;margin:10px 0 0 -.03em;letter-spacing:-.02em}
+.cover .meta{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;text-align:right}
+.cover .vz{position:absolute;z-index:2;top:96px;right:var(--pad);writing-mode:vertical-rl;font-size:clamp(2.6rem,7vw,6.5rem);line-height:1;letter-spacing:.12em;color:var(--ac);text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.intro{display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;gap:24px;padding:clamp(64px,11vw,160px) var(--pad) clamp(24px,5vw,60px)}
+.intro p{grid-column:2;font-family:var(--serif);font-size:clamp(1.5rem,2.7vw,2.5rem);line-height:1.18;margin:0}
+.intro .k{color:var(--ac)}
+@media(max-width:800px){.intro{grid-template-columns:1fr}.intro p{grid-column:1}}
+.blk{margin-block:clamp(40px,8vw,130px)}
+.blk.pad{padding-inline:var(--pad)}
+.row{display:flex;gap:var(--gap);align-items:flex-start}
+.row .ph{flex:var(--ar) var(--ar) 0;min-width:0}
+.strip{display:flex;gap:var(--gap);overflow-x:auto;padding-inline:var(--pad);scrollbar-width:thin;scroll-snap-type:x proximity}
+.strip .ph{flex:0 0 auto;width:calc(min(66vh,560px) * var(--ar));scroll-snap-align:center}
+.solo{display:flex}.solo.left{justify-content:flex-start}.solo.right{justify-content:flex-end}.solo.center{justify-content:center}
+.solo .ph{width:min(64%,980px)}.solo .ph.tall{width:min(38%,520px)}
+.say{padding-inline:var(--pad);display:flex;justify-content:center}
+.say p{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3.6vw,3.4rem);line-height:1.1;max-width:20ch;text-align:center;margin:0}
+.say .zh{display:block;font-style:normal;color:var(--ac);font-size:1.25em;letter-spacing:.2em;margin-bottom:.35em}
+@media(max-width:700px){
+  .solo .ph,.solo .ph.tall{width:100%}.solo .ph.tall{width:78%}
+  .row.many{overflow-x:auto;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}
+  .row.many .ph{flex:0 0 auto;width:min(calc(46vh * var(--ar)),calc(100vw - 2*var(--pad)))}
+  .strip .ph{width:min(calc(min(60vh,560px) * var(--ar)),calc(100vw - 2*var(--pad)))}
+  .row.stack,.row.stackm{flex-direction:column}.row.stack .ph,.row.stackm .ph{flex:none;width:100%}
+}
+figure.ph{margin:0;cursor:zoom-in;opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+figure.ph.seen{opacity:1;transform:none}
+.frame{position:relative;overflow:hidden;background:color-mix(in srgb,var(--fg) 9%,var(--bg))}
+.frame img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.frame img.ok{opacity:1}
+@media(hover:hover){figure.ph:hover img{transform:scale(1.025)}}
+figcaption{display:flex;gap:14px;align-items:baseline;padding:9px 0 0;font-size:.92rem}
+figcaption .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;opacity:.55;white-space:nowrap}
+.full figcaption{padding-inline:var(--pad)}
+.next{position:relative;display:flex;align-items:flex-end;height:78svh;min-height:380px;color:#fff;overflow:hidden;background:#000}
+.next .img{position:absolute;inset:0;background-size:cover;filter:brightness(.55);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s}
+@media(hover:hover){.next:hover .img{transform:scale(1.05);filter:brightness(.75)}}
+.next .in{position:relative;padding:var(--pad)}
+.next b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(3rem,10vw,9rem);line-height:.9}
+
+/* index + about */
+.page{padding:clamp(110px,14vw,180px) var(--pad) 80px}
+.page h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,10vw,9rem);line-height:.85;margin:0 0 28px;letter-spacing:-.02em}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.chips a{border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:99px;padding:7px 14px}
+.chips a[aria-current]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{columns:4 240px;column-gap:var(--gap)}
+@media(max-width:700px){.grid{columns:2}}
+.grid .ph{break-inside:avoid;margin-bottom:var(--gap)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);align-items:start}
+.about .lede{font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,3rem);line-height:1.12;margin:0 0 28px}
+.about .body{max-width:56ch}
+.facts{margin:36px 0 0;display:grid;grid-template-columns:8rem 1fr;gap:10px 18px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:22px}
+.facts dt{opacity:.55}.facts dd{margin:0}
+.facts a{border-bottom:1px solid currentColor}
+.route{display:flex;flex-wrap:wrap;gap:6px 0}
+.route span:not(:last-child)::after{content:"→";margin:0 .6em;opacity:.5}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(8,8,8,.97);color:#f1eee8;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:64px clamp(12px,5vw,72px) 8px}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .cap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:14px var(--pad) 20px;align-items:baseline}
+.lb .cap .c{font-family:var(--serif);font-size:1.25rem}
+.lb .x{position:absolute;top:16px;right:var(--pad);padding:8px}
+.lb .nav{position:absolute;top:64px;bottom:90px;width:32%}
+.lb .nav.p{left:0;cursor:w-resize}.lb .nav.n{right:0;cursor:e-resize}
+/* ---- typeface: Bodoni Moda ---- */
+:root{--display:"Bodoni Moda","Noto Serif SC",serif;--dw:500;--dt:none;--dls:-.02em;--dst:100%;
+  --lead:"Bodoni Moda",serif;--lw:400;--lls:-.01em;--sayst:italic}
+.brand,.hl h1,.hc .t,.rowc .t,.practice b,.cover h1,.next b,.page h1{font-family:var(--display);font-weight:var(--dw);
+  text-transform:var(--dt);letter-spacing:var(--dls);font-stretch:var(--dst)}
+.statement p,.intro p,.say p,.about .lede,.lb .cap .c{font-family:var(--lead);font-weight:var(--lw);letter-spacing:var(--lls)}
+.say p{font-style:var(--sayst)}.practice .off b{font-style:normal}
+
+/* ---- home: one screen, no scrolling ---- */
+.home{position:relative;height:100svh;min-height:480px;overflow:hidden;background:#000;color:#fff}
+/* fill the screen; each chapter's pos picks which edge to keep, and the zoom grows from that same point */
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1);
+  transition:opacity 1.3s ease,transform 10s cubic-bezier(.15,.5,.3,1);will-change:opacity,transform;backface-visibility:hidden}
+.slide.on{opacity:1;transform:scale(1.03)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 22%,transparent 50%,rgba(0,0,0,.62)),linear-gradient(270deg,rgba(0,0,0,.62),transparent 58%)}
+.hl{position:absolute;z-index:2;left:var(--pad);bottom:clamp(18px,3.5vw,40px)}
+/* size by width left over beside the chapter list; padding keeps the descender of y on screen */
+.hl h1{font-size:clamp(3.5rem,min(16vw,calc((100vw - 520px) / 3.8)),15rem);line-height:.8;margin:.1em 0 0 -.03em;padding-bottom:.2em}
+/* tagline: hidden until the name is hovered, focused or tapped; sits above the name so nothing moves */
+.who{position:absolute;left:.2em;bottom:100%;width:min(34ch,78vw);margin:0 0 6px;font-family:var(--sans);font-size:.95rem;line-height:1.5;
+  text-shadow:0 1px 14px rgba(0,0,0,.7);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.hl:hover .who,.hl:focus .who,.hl:focus-within .who{opacity:1;transform:none;pointer-events:auto}
+.hl{outline:none}.hl h1{cursor:default}
+.who a{border-bottom:1px solid currentColor;white-space:nowrap}
+/* next-chapter arrow: small control floating over the picture's edge, not part of the title block */
+.go{position:absolute;z-index:2;right:var(--pad);top:50%;display:flex;align-items:center;justify-content:center;width:46px;aspect-ratio:1;
+  border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(0,0,0,.28);backdrop-filter:blur(6px);font-size:1.05rem;line-height:1;
+  transform:translateY(-50%);transition:background-color .3s,color .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.next:focus-visible .go{background:#fff;color:#000;transform:translate(6px,-50%)}
+.ld{display:inline-block;position:relative;overflow:hidden;width:34px;height:7px;margin-left:8px;border:1px solid currentColor;vertical-align:middle}
+.ld::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;animation:ld 3.6s ease-in-out infinite}
+@media(hover:hover){.next:hover .go{background:#fff;color:#000;transform:translate(6px,-50%)}}
+@keyframes ld{0%{transform:scaleX(.04)}55%{transform:scaleX(.74)}70%{transform:scaleX(.68)}88%{transform:scaleX(.9)}100%{transform:scaleX(.04)}}
+.hr{position:absolute;z-index:2;right:var(--pad);top:84px;bottom:clamp(18px,3.5vw,40px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;text-align:right}
+.hc{display:flex;gap:14px;align-items:baseline;opacity:.62;text-shadow:0 1px 18px rgba(0,0,0,.55);padding:.1em 0;transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.hc .t{font-size:clamp(1.1rem,3.9svh,2.5rem);line-height:1.14}
+.hc .zh{font-size:.55em;margin-left:.5em;font-weight:600}
+.hc .mono{opacity:.7}
+.hc.on{opacity:1;transform:translateX(-12px)}.hc.on .mono{color:var(--ac);opacity:1}
+.hm{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.4);min-width:min(340px,78vw);min-height:2.6em}
+@media(max-width:700px){
+  .hr{left:var(--pad);right:auto;top:76px;bottom:auto;align-items:flex-start;text-align:left;justify-content:flex-start}
+  .hc.on{transform:translateX(8px)}
+  .shade{background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 62%,rgba(0,0,0,.65))}
+  .hl h1{font-size:23vw}
+  .hr{transition:opacity .35s}.home:has(.hl:focus-within) .hr,.home:has(.hl:focus) .hr{opacity:0;pointer-events:none}
+}
+
+/* ---- chapters: sideways on desktop ---- */
+.cover .img{animation:settle 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes settle{from{transform:scale(1.07)}to{transform:scale(1)}}
+.prog,.hint{display:none}
+@media(max-height:500px){.home{min-height:0}.hl h1{font-size:22svh}.hr{top:64px}.hc{padding:0}.hc .t{font-size:.95rem;line-height:1.15}.hm{margin-top:8px;padding-top:8px;min-width:0}}
+@media(hover:none){.hint{display:none!important}}
+@media(min-width:701px) and (min-height:520px){
+  .chap{display:flex;align-items:center;gap:clamp(40px,6.5vw,110px);height:100svh;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:contain}
+  .chap::-webkit-scrollbar{display:none}
+  .chap>*{flex:0 0 auto;margin:0}
+  .chap~footer{display:none}
+  .chap .cover{width:100vw;height:auto;min-height:0;align-self:stretch}
+  .chap .intro{display:block;width:min(40vw,580px);padding:0}
+  .chap .intro .mono{display:block;margin-bottom:22px}
+  .chap .blk{padding:0}
+  .chap .ph{--h:60svh;flex:0 0 auto;width:calc(var(--h) * var(--ar))}
+  .chap .row,.chap .strip{display:flex;gap:var(--gap);padding:0;overflow:visible}
+  .chap .row.stack{flex-direction:column}.chap .row.stack .ph{--h:38svh}
+  .chap .solo .ph,.chap .solo .ph.tall{--h:72svh;width:calc(var(--h) * var(--ar))}
+  .chap .solo.left .ph,.chap .solo.right .ph{--h:56svh}
+  .chap>*:not(.cover){margin-top:var(--bar)}
+  .chap .solo.left{align-self:flex-start;padding-top:26px}.chap .solo.right{align-self:flex-end;padding-bottom:34px}
+  .chap .full{align-self:flex-end;margin-top:0}.chap .full .ph{--h:calc(100svh - var(--bar));position:relative}
+  .chap .full figcaption{position:absolute;left:22px;bottom:18px;padding:0;color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.9)}
+  .chap .say{display:block;width:min(34vw,470px);padding:0}
+  .chap .next{width:min(72vw,1100px);height:auto;min-height:0;align-self:stretch}
+  .prog{display:block;position:fixed;left:0;right:0;bottom:0;height:3px;z-index:40;background:var(--ac);transform:scaleX(0);transform-origin:left}
+  .hint{display:block;position:fixed;right:var(--pad);bottom:16px;z-index:40;mix-blend-mode:difference;color:#fff;transition:opacity .5s}
+  .hint.gone{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}figure.ph{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="#home" aria-label="Timyan, home"><img id="mark" alt=""><span>Timyan</span></a>
+  <div class="cn mono" id="cn" aria-label="Chapter navigation"></div>
+  <nav class="main mono" aria-label="Main">
+    <button id="cmb" data-nav="" aria-expanded="false" aria-controls="cm">Chapters ▾</button>
+    <a href="#index" data-nav="index">Index</a>
+    <a href="#about" data-nav="about">About</a>
+    <span class="sep"></span>
+    <span class="soon" title="There is more to him than photographs. It is not ready yet.">rest of me<span class="ld" aria-hidden="true"></span></span>
+  </nav>
+</header>
+<div class="cm" id="cm" hidden></div>
+<main id="app"></main>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer">
+  <button class="x mono" id="lbx">Close ✕</button>
+  <button class="nav p" id="lbp" aria-label="Previous photograph"></button>
+  <button class="nav n" id="lbn" aria-label="Next photograph"></button>
+  <div class="stage"><img id="lbi" alt=""></div>
+  <div class="cap"><span class="c" id="lbc"></span><span class="mono dim" id="lbm"></span></div>
+</div>
+
+<!-- Photo list comes straight from the live site, so every image is his original file, untouched. -->
+<script>window.TIMYAN_PHOTOS = [{"id":"seed-01-dsc05307-d0e3684f3d18","src":"/photos/street/red-ground/red-ground-02-016.webp","title":"Street 1","width":3840,"height":2560,"category":"street","featured":true,"projectId":null,"displayName":"Street 1","exif":"α7C II · 61mm · f/7.1 · 1/160s · ISO 100"},{"id":"seed-02-dsc05316-ac68222c0137","src":"/photos/street/red-ground/red-ground-04-004.webp","title":"Street 2","width":3840,"height":2560,"category":"street","featured":true,"projectId":null,"displayName":"Street 2","exif":"α7C II · 53mm · f/7.1 · 1/60s · ISO 100"},{"id":"seed-03-dsc05371-13f5768a62f0","src":"/photos/street/red-ground/red-ground-01-119.webp","title":"Street 3","width":3840,"height":2560,"category":"street","featured":true,"projectId":null,"displayName":"Street 3","exif":"α7C II · 53mm · f/4 · 1/400s · ISO 250"},{"id":"seed-04-dsc05402-a663082f2765","src":"/photos/street/red-ground/red-ground-07-015.webp","title":"Street 4","width":3840,"height":2560,"category":"street","featured":true,"projectId":null,"displayName":"Street 4","exif":"α7C II · 45mm · f/3.5 · 1/400s · ISO 320"},{"id":"seed-05-dsc05408-46526cc5d78f","src":"/photos/street/red-ground/red-ground-05-141.webp","title":"Street 5","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 5","exif":"α7C II · 40mm · f/3.2 · 1/400s · ISO 160"},{"id":"seed-06-dsc05409-81b22cf713dd","src":"/photos/street/red-ground/red-ground-06-086.webp","title":"Street 6","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 6","exif":"α7C II · 40mm · f/8 · 1/500s · ISO 1250"},{"id":"seed-07-dsc05413-bfabf46151d6","src":"/photos/street/red-ground/red-ground-03-137.webp","title":"Street 7","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 7","exif":"α7C II · 104mm · f/8 · 1/500s · ISO 1000"},{"id":"seed-08-dsc05448-f2d80891c743","src":"/photos/street/red-ground/red-ground-08-049.webp","title":"Street 8","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 8","exif":"α7C II · 49mm · f/3.5 · 1/500s · ISO 200"},{"id":"seed-01-dsc03154-d0c4ff884b06","src":"/photos/landscapes/in-between/in-between-07-044.webp","title":"Landscapes 1","width":3840,"height":2560,"category":"landscapes","featured":true,"projectId":null,"displayName":"Landscapes 1","exif":"α7C II · 129mm · f/5 · 1/1000s · ISO 100"},{"id":"seed-02-dsc03203-e92b49b634d4","src":"/photos/landscapes/in-between/in-between-08-058.webp","title":"Landscapes 2","width":3840,"height":2560,"category":"landscapes","featured":true,"projectId":null,"displayName":"Landscapes 2","exif":"α7C II · 200mm · f/6.3 · 1/125s · ISO 400"},{"id":"seed-03-dsc03204-af474692ce1a","src":"/photos/landscapes/in-between/in-between-09-002.webp","title":"Landscapes 3","width":3840,"height":2560,"category":"landscapes","featured":true,"projectId":null,"displayName":"Landscapes 3","exif":"α7C II · 112mm · f/6.3 · 1/50s · ISO 400"},{"id":"seed-04-dsc03219-cb9a8be2c7fb","src":"/photos/landscapes/in-between/in-between-10-011.webp","title":"Landscapes 4","width":3840,"height":2560,"category":"landscapes","featured":true,"projectId":null,"displayName":"Landscapes 4","exif":"α7C II · 200mm · f/5.6 · 1/500s · ISO 400"},{"id":"seed-05-dsc03234-b8a6f3bb58e6","src":"/photos/landscapes/in-between/in-between-11-022.webp","title":"Landscapes 5","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 5","exif":"α7C II · 154mm · f/5.6 · 1/50s · ISO 800"},{"id":"seed-06-dsc03592-1df57776ccea","src":"/photos/landscapes/in-between/in-between-02-129.webp","title":"Landscapes 6","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 6","exif":"α7C II · 49mm · f/8 · 1/4s · ISO 50"},{"id":"seed-07-dsc04236-afc51cae9992","src":"/photos/landscapes/in-between/in-between-03-054.webp","title":"Landscapes 7","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 7","exif":"α7C II · 30mm · f/8 · 1/60s · ISO 100"},{"id":"upload-portraits-9928b859a4cb15e88e2e39176b27b033eda321f8c2df0bb8b0255d5575cc5e1f","src":"/photos/portraits/garden/garden-02-097.webp","title":"Portraits 1","width":2560,"height":3840,"category":"portraits","featured":true,"projectId":null,"displayName":"Portraits 1","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"upload-portraits-6d9dba7e9c30e8c322a648e5ec3e44d91ef5c108b8bef75ea8b7a5d467ed7a25","src":"/photos/portraits/garden/garden-03-063.webp","title":"Portraits 2","width":2560,"height":3840,"category":"portraits","featured":true,"projectId":null,"displayName":"Portraits 2","exif":"α7C II · 55mm · f/1.8 · 1/1600s · ISO 100"},{"id":"upload-portraits-7ac9ce997529350c64013e52422fa89a9e3a1b95b05ff469d003ecbb19011ca0","src":"/photos/portraits/garden/garden-05-074.webp","title":"Portraits 4","width":2560,"height":3840,"category":"portraits","featured":true,"projectId":null,"displayName":"Portraits 4","exif":"α7C II · 55mm · f/3.2 · 1/160s · ISO 100"},{"id":"upload-portraits-7c9e9463db4ff85d85b68ecd24adfc87544559913ac7742aa793f047bfb340a2","src":"/photos/portraits/garden/garden-06-075.webp","title":"Portraits 5","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 5","exif":"α7C II · 55mm · f/1.8 · 1/640s · ISO 100"},{"id":"upload-portraits-556c824c23a73cba6724d8ff7bf4ea04a4138b8cfb0c86dd50803c80d62b5964","src":"/photos/portraits/garden/garden-07-045.webp","title":"Portraits 6","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 6","exif":"α7C II · 55mm · f/1.8 · 1/400s · ISO 100"},{"id":"upload-portraits-e167116f3e88e74e91db2cfb65e7b25dc1d792f33bb5124512893901e06306cb","src":"/photos/portraits/garden/garden-04-134.webp","title":"Portraits 7","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 7","exif":"α7C II · 55mm · f/1.8 · 1/500s · ISO 100"},{"id":"upload-portraits-2bb4a07ec8002282bd65b4e5ead270777fbae836b07e90298db0633553f8702f","src":"/photos/portraits/garden/garden-01-025.webp","title":"Portraits 8","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 8","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"upload-portraits-b0bbd18225da13a6c72096fb2d18cc3284667f83450c2c69717094b874cbd2a4","src":"/photos/portraits/garden/garden-08-109.webp","title":"Portraits 9","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 9","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"upload-portraits-5fbca628fa87d1bb73ad9152fc2b3868d15bc46b2c2fa754e16f0c4da31f2d1d","src":"/photos/portraits/garden/garden-09-052.webp","title":"Portraits 10","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 10","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"upload-portraits-b0b93ac761ec9efae4a7f6bb9cd754fb567d236688e4370f5ebdd1f9fc7aaeba","src":"/photos/portraits/garden/garden-10-108.webp","title":"Portraits 11","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 11","exif":"α7C II · 55mm · f/1.8 · 1/400s · ISO 100"},{"id":"upload-portraits-202eda6364951df0d65024ba0c9dab5f7626959d3ba0bd1a3bc1dc143643c6b4","src":"/photos/portraits/garden/garden-11-019.webp","title":"Portraits 12","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 12","exif":"α7C II · 55mm · f/1.8 · 1/250s · ISO 100"},{"id":"upload-portraits-93728c945006aa3b655969fb6099724fb3565bdcd51eaa923dd6b81e1559ae22","src":"/photos/portraits/garden/garden-12-092.webp","title":"Portraits 13","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 13","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"upload-portraits-59ad65e44b82a08a7fa0f91ee4600907f923e086f794732c477db2a56af3a196","src":"/photos/portraits/garden/garden-13-048.webp","title":"Portraits 14","width":3840,"height":2559,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 14","exif":"α7C II · 55mm · f/1.8 · 1/320s · ISO 100"},{"id":"seed-01-dsc00855-86126b695173","src":"/photos/portraits/blue-hour/blue-hour-01-112.webp","title":"Portraits 15","width":2560,"height":3840,"category":"portraits","featured":true,"projectId":null,"displayName":"Portraits 15","exif":"α7C II · 158mm · f/5.6 · 1.3s · ISO 640"},{"id":"seed-02-dsc00859-90b7605fa298","src":"/photos/portraits/blue-hour/blue-hour-02-037.webp","title":"Portraits 16","width":2560,"height":3840,"category":"portraits","featured":true,"projectId":null,"displayName":"Portraits 16","exif":"α7C II · 158mm · f/5.6 · 1.3s · ISO 640"},{"id":"seed-03-dsc00864-9326c57a8795","src":"/photos/portraits/blue-hour/blue-hour-03-023.webp","title":"Portraits 17","width":2560,"height":3840,"category":"portraits","featured":true,"projectId":null,"displayName":"Portraits 17","exif":"α7C II · 158mm · f/5.6 · 1.3s · ISO 640"},{"id":"seed-04-dsc00867-2f91cd1beb1d","src":"/photos/portraits/blue-hour/blue-hour-04-131.webp","title":"Portraits 18","width":2560,"height":3840,"category":"portraits","featured":true,"projectId":null,"displayName":"Portraits 18","exif":"α7C II · 158mm · f/13 · 8s · ISO 640"},{"id":"seed-05-dsc02589-2-4f17c4ce586a","src":"/photos/portraits/gilt/gilt-01-071.webp","title":"Portraits 19","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 19","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 100"},{"id":"seed-06-dsc02600-2-96d80c9a84d2","src":"/photos/portraits/gilt/gilt-02-008.webp","title":"Portraits 20","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 20","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 100"},{"id":"seed-07-dsc02659-2-15159723cec4","src":"/photos/portraits/gilt/gilt-03-029.webp","title":"Portraits 21","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 21","exif":"α7C II · 55mm · f/1.8 · 1/50s · ISO 1600"},{"id":"seed-08-dsc02964-2df4e9860f15","src":"/photos/portraits/unassigned/unassigned-01-102.webp","title":"Portraits 22","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 22","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"seed-10-dsc03001-2-8153f12d47ff","src":"/photos/portraits/unassigned/unassigned-02-031.webp","title":"Portraits 24","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 24","exif":"α7C II · 55mm · f/1.8 · 1/1600s · ISO 100"},{"id":"seed-12-dsc03040-045be4fe8506","src":"/photos/portraits/unassigned/unassigned-03-116.webp","title":"Portraits 26","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 26","exif":"α7C II · 55mm · f/1.8 · 1/640s · ISO 100"},{"id":"seed-14-dsc03125-cf301dc827de","src":"/photos/portraits/unassigned/unassigned-04-150.webp","title":"Portraits 28","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 28","exif":"α7C II · 55mm · f/1.8 · 1/500s · ISO 100"},{"id":"seed-15-dsc03224-d0ae052df21b","src":"/photos/portraits/unassigned/unassigned-05-021.webp","title":"Portraits 29","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 29","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"seed-16-dsc03233-bd486d5a4684","src":"/photos/portraits/unassigned/unassigned-06-050.webp","title":"Portraits 30","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 30","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"seed-17-dsc03270-1ff888a32e6a","src":"/photos/portraits/unassigned/unassigned-07-100.webp","title":"Portraits 31","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 31","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"seed-18-dsc03290-728633030943","src":"/photos/portraits/unassigned/unassigned-08-126.webp","title":"Portraits 32","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 32","exif":"α7C II · 55mm · f/1.8 · 1/400s · ISO 100"},{"id":"seed-19-dsc03299-e9adaf0d83f7","src":"/photos/portraits/unassigned/unassigned-09-125.webp","title":"Portraits 33","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 33","exif":"α7C II · 55mm · f/1.8 · 1/250s · ISO 100"},{"id":"seed-20-dsc03358-5b1fe568708b","src":"/photos/portraits/unassigned/unassigned-10-035.webp","title":"Portraits 34","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 34","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"seed-21-dsc03372-a8dc89d2785b","src":"/photos/portraits/unassigned/unassigned-11-158.webp","title":"Portraits 35","width":3840,"height":2559,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 35","exif":"α7C II · 55mm · f/1.8 · 1/320s · ISO 100"},{"id":"seed-22-dsc03391-4467638cc38c","src":"/photos/portraits/class-of/class-of-01-009.webp","title":"Portraits 36","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 36","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-23-dsc03392-062104fae8a5","src":"/photos/portraits/class-of/class-of-02-084.webp","title":"Portraits 37","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 37","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-24-dsc03393-655dce4fd4a8","src":"/photos/portraits/class-of/class-of-03-067.webp","title":"Portraits 38","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 38","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-27-dsc03396-cfdc2540556a","src":"/photos/portraits/class-of/class-of-04-062.webp","title":"Portraits 41","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 41","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-34-dsc03406-2-073c5dc2c5c3","src":"/photos/portraits/class-of/class-of-05-123.webp","title":"Portraits 48","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 48","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-35-dsc03407-36d6be08d561","src":"/photos/portraits/class-of/class-of-06-114.webp","title":"Portraits 49","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 49","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-36-dsc03410-77d3ccf9b91a","src":"/photos/portraits/class-of/class-of-07-036.webp","title":"Portraits 50","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 50","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-38-dsc03411-2-882ed13bfae2","src":"/photos/portraits/class-of/class-of-08-103.webp","title":"Portraits 52","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 52","exif":"α7C II · 55mm · f/1.8 · 1/60s · ISO 100"},{"id":"seed-61-dsc03445-2-2d0f8690625e","src":"/photos/portraits/class-of/class-of-09-047.webp","title":"Portraits 75","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 75","exif":"α7C II · 55mm · f/1.8 · 1/200s · ISO 100"},{"id":"seed-71-dsc03455-ca2da21a055d","src":"/photos/portraits/class-of/class-of-10-105.webp","title":"Portraits 85","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 85","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 100"},{"id":"seed-01-dsc07856-4ff034fb14a0","src":"/photos/weddings/h-and-k/h-and-k-01-121.webp","title":"Weddings 1","width":2560,"height":3840,"category":"weddings","featured":true,"projectId":null,"displayName":"Weddings 1","exif":"α7C II · 169mm · f/5.6 · 1/200s · ISO 8000"},{"id":"seed-02-dsc07882-d2d53141749a","src":"/photos/weddings/h-and-k/h-and-k-02-039.webp","title":"Weddings 2","width":2560,"height":3840,"category":"weddings","featured":true,"projectId":null,"displayName":"Weddings 2","exif":"α7C II · 51mm · f/6.3 · 1/60s · ISO 400"},{"id":"seed-03-dsc07900-1bda07a7ebd9","src":"/photos/weddings/h-and-k/h-and-k-03-113.webp","title":"Weddings 3","width":2560,"height":3840,"category":"weddings","featured":true,"projectId":null,"displayName":"Weddings 3","exif":"α7C II · 86mm · f/6.3 · 1/60s · ISO 400"},{"id":"seed-04-dsc07901-1bb5686446e0","src":"/photos/weddings/h-and-k/h-and-k-04-072.webp","title":"Weddings 4","width":2560,"height":3840,"category":"weddings","featured":true,"projectId":null,"displayName":"Weddings 4","exif":"α7C II · 98mm · f/6.3 · 1/60s · ISO 400"},{"id":"seed-05-dsc07907-674b4ec751c8","src":"/photos/weddings/h-and-k/h-and-k-05-095.webp","title":"Weddings 5","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 5","exif":"α7C II · 80mm · f/4.5 · 1/125s · ISO 250"},{"id":"seed-06-dsc07926-1bc2b3a79581","src":"/photos/weddings/h-and-k/h-and-k-06-005.webp","title":"Weddings 6","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 6","exif":"α7C II · 50mm · f/3.5 · 1/400s · ISO 200"},{"id":"seed-07-dsc07942-8b48dfc16860","src":"/photos/weddings/h-and-k/h-and-k-07-149.webp","title":"Weddings 7","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 7","exif":"α7C II · 83mm · f/4.5 · 1/160s · ISO 160"},{"id":"seed-08-dsc07950-1a57f1ccb413","src":"/photos/weddings/h-and-k/h-and-k-08-020.webp","title":"Weddings 8","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 8","exif":"α7C II · 171mm · f/5.6 · 1/160s · ISO 160"},{"id":"seed-09-dsc07956-42f0e123ea92","src":"/photos/weddings/h-and-k/h-and-k-09-041.webp","title":"Weddings 9","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 9","exif":"α7C II · 127mm · f/5 · 1/160s · ISO 160"},{"id":"seed-10-dsc07974-a8428ac0e69e","src":"/photos/weddings/h-and-k/h-and-k-10-068.webp","title":"Weddings 10","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 10","exif":"α7C II · 63mm · f/4 · 1/100s · ISO 160"},{"id":"seed-11-dsc07988-4e2176192d0d","src":"/photos/weddings/h-and-k/h-and-k-11-110.webp","title":"Weddings 11","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 11","exif":"α7C II · 55mm · f/4 · 1/125s · ISO 160"},{"id":"seed-12-dsc08002-0fe40871056d","src":"/photos/weddings/h-and-k/h-and-k-12-065.webp","title":"Weddings 12","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 12","exif":"α7C II · 39mm · f/3.2 · 1/160s · ISO 250"},{"id":"seed-13-dsc08016-a576dcfdcb4c","src":"/photos/weddings/h-and-k/h-and-k-13-144.webp","title":"Weddings 13","width":3840,"height":2560,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 13","exif":"α7C II · 50mm · f/4 · 1/100s · ISO 250"},{"id":"seed-103-dsc03497-2-fb4ee88218e1","src":"/photos/portraits/class-of/class-of-12-127.webp","title":"Portraits 117","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 117","exif":"α7C II · 55mm · f/2.5 · 1/60s · ISO 100"},{"id":"seed-104-dsc03498-bed47a8a662f","src":"/photos/portraits/class-of/class-of-13-096.webp","title":"Portraits 118","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 118","exif":"α7C II · 55mm · f/2.5 · 1/60s · ISO 100"},{"id":"seed-15-dsc08034-e29c0b6d6c26","src":"/photos/weddings/h-and-k/h-and-k-14-093.webp","title":"Weddings 15","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 15","exif":"α7C II · 64mm · f/4 · 1/125s · ISO 640"},{"id":"seed-16-dsc08035-522662098071","src":"/photos/weddings/h-and-k/h-and-k-17-115.webp","title":"Weddings 16","width":3840,"height":2560,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 16","exif":"α7C II · 50mm · f/3.5 · 1/125s · ISO 640"},{"id":"seed-109-dsc03504-2-39bf90171fc8","src":"/photos/portraits/class-of/class-of-11-026.webp","title":"Portraits 123","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 123","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 125"},{"id":"seed-17-dsc08045-1c2985294aed","src":"/photos/weddings/h-and-k/h-and-k-15-014.webp","title":"Weddings 17","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 17","exif":"α7C II · 82mm · f/4.5 · 1/125s · ISO 640"},{"id":"seed-112-dsc03506-2-0df445858f36","src":"/photos/portraits/class-of/class-of-14-030.webp","title":"Portraits 126","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 126","exif":"α7C II · 55mm · f/1.8 · 1/125s · ISO 125"},{"id":"seed-18-dsc08049-87d7f5bb3796","src":"/photos/weddings/h-and-k/h-and-k-16-034.webp","title":"Weddings 18","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 18","exif":"α7C II · 94mm · f/4.5 · 1/80s · ISO 640"},{"id":"seed-114-dsc03507-2-fe5b94b922c0","src":"/photos/portraits/class-of/class-of-15-043.webp","title":"Portraits 128","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 128","exif":"α7C II · 55mm · f/1.8 · 1/125s · ISO 125"},{"id":"seed-19-dsc08188-913a358e8fcf","src":"/photos/weddings/h-and-k/h-and-k-18-142.webp","title":"Weddings 19","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 19","exif":"α7C II · 43mm · f/3.2 · 1/80s · ISO 800"},{"id":"seed-21-dsc08238-9705e2d63f57","src":"/photos/weddings/h-and-k/h-and-k-19-089.webp","title":"Weddings 21","width":2560,"height":3840,"category":"weddings","featured":false,"projectId":null,"displayName":"Weddings 21","exif":"α7C II · 64mm · f/4.5 · 1/125s · ISO 1600"},{"id":"seed-56-photograph-fc375db25d75","src":"/photos/landscapes/in-between/in-between-04-078.webp","title":"Landscapes 8","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 8","exif":"α7C II · 32mm · f/8 · 30s · ISO 50"},{"id":"seed-01-dsc01378-81cdf468f886","src":"/photos/landscapes/grey-sea/grey-sea-01-060.webp","title":"Landscapes 9","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 9","exif":"α7C II · 200mm · f/5.6 · 1/200s · ISO 800"},{"id":"seed-02-dsc01396-a2111c2b5f3f","src":"/photos/landscapes/grey-sea/grey-sea-02-124.webp","title":"Landscapes 10","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 10","exif":"α7C II · 200mm · f/5.6 · 1/13s · ISO 50"},{"id":"seed-05-dsc01418-45ae0694611a","src":"/photos/landscapes/grey-sea/grey-sea-14-040.webp","title":"Landscapes 13","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 13","exif":"α7C II · 28mm · f/2.8 · 1/30s · ISO 125"},{"id":"seed-06-dsc01419-321ceff30220","src":"/photos/landscapes/grey-sea/grey-sea-06-107.webp","title":"Landscapes 14","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 14","exif":"α7C II · 71mm · f/4 · 1/80s · ISO 1000"},{"id":"seed-07-dsc01423-05313099baf2","src":"/photos/landscapes/grey-sea/grey-sea-05-094.webp","title":"Landscapes 15","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 15","exif":"α7C II · 90mm · f/4.5 · 1/320s · ISO 1250"},{"id":"seed-08-dsc01431-418fce28b42b","src":"/photos/landscapes/grey-sea/grey-sea-08-145.webp","title":"Landscapes 16","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 16","exif":"α7C II · 38mm · f/3.2 · 1/40s · ISO 640"},{"id":"seed-10-dsc01433-12b4855e31dc","src":"/photos/landscapes/grey-sea/grey-sea-10-027.webp","title":"Landscapes 18","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 18","exif":"α7C II · 200mm · f/5.6 · 1/320s · ISO 8000"},{"id":"seed-13-dsc01443-f768ae2facd7","src":"/photos/landscapes/grey-sea/grey-sea-13-118.webp","title":"Landscapes 21","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 21","exif":"α7C II · 65mm · f/4 · 1/80s · ISO 3200"},{"id":"seed-14-dsc01459-675afa58ab33","src":"/photos/landscapes/grey-sea/grey-sea-07-135.webp","title":"Landscapes 22","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 22","exif":"α7C II · 200mm · f/5.6 · 1/160s · ISO 25600"},{"id":"seed-15-dsc01511-5315dd400f9d","src":"/photos/landscapes/in-between/in-between-01-117.webp","title":"Landscapes 23","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 23","exif":"α7C II · 28mm · f/2.8 · 1/800s · ISO 1000"},{"id":"seed-17-dsc02652-d2e48c4a406c","src":"/photos/landscapes/in-between/in-between-05-017.webp","title":"Landscapes 25","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 25","exif":"α7C II · 46mm · f/3.5 · 1/1000s · ISO 100"},{"id":"seed-24-dsc03262-4941289f7c49","src":"/photos/landscapes/last-light/last-light-01-090.webp","title":"Landscapes 27","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 27","exif":"α7C II · 72mm · f/4 · 1/800s · ISO 250"},{"id":"seed-25-dsc03267-16e3bf15de09","src":"/photos/landscapes/last-light/last-light-02-140.webp","title":"Landscapes 28","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 28","exif":"α7C II · 200mm · f/5.6 · 1/200s · ISO 200"},{"id":"seed-26-dsc03342-9dfc58ab65c2","src":"/photos/landscapes/last-light/last-light-03-147.webp","title":"Landscapes 29","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 29","exif":"α7C II · 200mm · f/5.6 · 1/800s · ISO 160"},{"id":"seed-27-dsc03358-b0ba5cadf490","src":"/photos/landscapes/last-light/last-light-04-082.webp","title":"Landscapes 30","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 30","exif":"α7C II · 86mm · f/5 · 1/800s · ISO 100"},{"id":"seed-28-dsc03361-56e72ef05df2","src":"/photos/landscapes/last-light/last-light-05-053.webp","title":"Landscapes 31","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 31","exif":"α7C II · 86mm · f/5.6 · 1/800s · ISO 100"},{"id":"seed-29-dsc03371-8d7a89c83ef1","src":"/photos/landscapes/last-light/last-light-08-080.webp","title":"Landscapes 32","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 32","exif":"α7C II · 28mm · f/2.8 · 1/800s · ISO 640"},{"id":"seed-30-dsc03373-9fbd03ec9a8a","src":"/photos/landscapes/last-light/last-light-09-057.webp","title":"Landscapes 33","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 33","exif":"α7C II · 200mm · f/5.6 · 1/800s · ISO 1000"},{"id":"seed-31-dsc03382-a382c8c87f17","src":"/photos/landscapes/last-light/last-light-06-032.webp","title":"Landscapes 34","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 34","exif":"α7C II · 200mm · f/5.6 · 1/200s · ISO 200"},{"id":"seed-32-dsc03384-e2d7bd965eb4","src":"/photos/landscapes/last-light/last-light-10-154.webp","title":"Landscapes 35","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 35","exif":"α7C II · 200mm · f/5.6 · 1/200s · ISO 160"},{"id":"seed-33-dsc03394-b4e87438fbef","src":"/photos/landscapes/last-light/last-light-07-157.webp","title":"Landscapes 36","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 36","exif":"α7C II · 68mm · f/4.5 · 1/80s · ISO 200"},{"id":"seed-34-dsc03415-9e73c1822c59","src":"/photos/landscapes/last-light/last-light-11-087.webp","title":"Landscapes 37","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 37","exif":"α7C II · 200mm · f/5.6 · 1/200s · ISO 100"},{"id":"seed-35-dsc03423-d1bcee3cc4c5","src":"/photos/landscapes/last-light/last-light-12-099.webp","title":"Landscapes 38","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 38","exif":"α7C II · 200mm · f/5.6 · 1/250s · ISO 100"},{"id":"seed-36-dsc03424-e56baeb1dd27","src":"/photos/landscapes/last-light/last-light-13-079.webp","title":"Landscapes 39","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 39","exif":"α7C II · 200mm · f/5.6 · 1/250s · ISO 100"},{"id":"seed-152-dsc08412-0943f8cb0581","src":"/photos/portraits/aisle-nine/aisle-nine-01-028.webp","title":"Portraits 166","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 166","exif":"α7C II · 43mm · f/8 · 1/60s · ISO 50"},{"id":"seed-153-dsc08424-194a291c1eb1","src":"/photos/portraits/aisle-nine/aisle-nine-02-132.webp","title":"Portraits 167","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 167","exif":"α7C II · 72mm · f/8 · 1/60s · ISO 50"},{"id":"seed-154-dsc08442-2d7c61658392","src":"/photos/portraits/aisle-nine/aisle-nine-03-033.webp","title":"Portraits 168","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 168","exif":"α7C II · 32mm · f/6.3 · 1/60s · ISO 50"},{"id":"seed-155-dsc08473-a8cfc631c525","src":"/photos/portraits/aisle-nine/aisle-nine-04-139.webp","title":"Portraits 169","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 169","exif":"α7C II · 51mm · f/6.3 · 1/200s · ISO 100"},{"id":"seed-157-dsc08481-2-6f2cf2735324","src":"/photos/portraits/aisle-nine/aisle-nine-05-051.webp","title":"Portraits 171","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 171","exif":"α7C II · 49mm · f/6.3 · 1/200s · ISO 100"},{"id":"seed-159-dsc08493-2-a960c9c1dfaa","src":"/photos/portraits/aisle-nine/aisle-nine-06-059.webp","title":"Portraits 173","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 173","exif":"α7C II · 38mm · f/6.3 · 1/200s · ISO 100"},{"id":"seed-161-dsc08523-2-23a7f4455fa1","src":"/photos/portraits/aisle-nine/aisle-nine-07-130.webp","title":"Portraits 175","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 175","exif":"α7C II · 44mm · f/4.5 · 1/100s · ISO 100"},{"id":"seed-163-dsc08531-fe560020d0dc","src":"/photos/portraits/aisle-nine/aisle-nine-08-070.webp","title":"Portraits 177","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 177","exif":"α7C II · 43mm · f/4.5 · 1/100s · ISO 160"},{"id":"seed-164-dsc08534-401848c11700","src":"/photos/portraits/aisle-nine/aisle-nine-09-155.webp","title":"Portraits 178","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 178","exif":"α7C II · 70mm · f/4.5 · 1/100s · ISO 160"},{"id":"seed-165-dsc08560-9c21115e3c72","src":"/photos/portraits/aisle-nine/aisle-nine-10-148.webp","title":"Portraits 179","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 179","exif":"α7C II · 39mm · f/4.5 · 1/100s · ISO 160"},{"id":"seed-166-dsc08571-ab8a9995fb4a","src":"/photos/portraits/aisle-nine/aisle-nine-11-066.webp","title":"Portraits 180","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 180","exif":"α7C II · 47mm · f/4.5 · 1/100s · ISO 160"},{"id":"seed-168-dsc08584-fca2720d324e","src":"/photos/portraits/aisle-nine/aisle-nine-12-056.webp","title":"Portraits 182","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 182","exif":"α7C II · 39mm · f/4.5 · 1/100s · ISO 160"},{"id":"seed-173-dsc08610-496ee709d406","src":"/photos/portraits/aisle-nine/aisle-nine-13-006.webp","title":"Portraits 187","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 187","exif":"α7C II · 47mm · f/3.5 · 1/100s · ISO 160"},{"id":"seed-175-dsc08617-f4c8c8ae78a6","src":"/photos/portraits/aisle-nine/aisle-nine-14-088.webp","title":"Portraits 189","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 189","exif":"α7C II · 37mm · f/3.2 · 1/100s · ISO 160"},{"id":"seed-176-dsc08629-5abac249ff29","src":"/photos/portraits/aisle-nine/aisle-nine-15-073.webp","title":"Portraits 190","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 190","exif":"α7C II · 37mm · f/3.2 · 1/100s · ISO 160"},{"id":"seed-177-dsc08667-390f84ed2b4f","src":"/photos/portraits/aisle-nine/aisle-nine-16-024.webp","title":"Portraits 191","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 191","exif":"α7C II · 28mm · f/4 · 1/160s · ISO 800"},{"id":"seed-179-dsc08762-576ff958d2cf","src":"/photos/portraits/aisle-nine/aisle-nine-17-098.webp","title":"Portraits 193","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 193","exif":"α7C II · 55mm · f/1.8 · 1/100s · ISO 640"},{"id":"seed-180-dsc08788-4143a614bc0b","src":"/photos/portraits/aisle-nine/aisle-nine-18-013.webp","title":"Portraits 194","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 194","exif":"α7C II · 55mm · f/1.8 · 1/250s · ISO 2000"},{"id":"seed-181-dsc08789-c492f4284cc5","src":"/photos/portraits/aisle-nine/aisle-nine-19-136.webp","title":"Portraits 195","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 195","exif":"α7C II · 55mm · f/1.8 · 1/250s · ISO 2000"},{"id":"seed-182-dsc08818-5ebc5aba3190","src":"/photos/portraits/aisle-nine/aisle-nine-20-001.webp","title":"Portraits 196","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 196","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 800"},{"id":"seed-183-dsc08829-ae7c89f9a8e5","src":"/photos/portraits/aisle-nine/aisle-nine-21-069.webp","title":"Portraits 197","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 197","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 800"},{"id":"seed-184-dsc08830-31ff794b648d","src":"/photos/portraits/aisle-nine/aisle-nine-22-046.webp","title":"Portraits 198","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 198","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 800"},{"id":"seed-185-dsc08832-c441a30785dc","src":"/photos/portraits/aisle-nine/aisle-nine-23-138.webp","title":"Portraits 199","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 199","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 500"},{"id":"seed-186-dsc08837-6ad3059dd812","src":"/photos/portraits/aisle-nine/aisle-nine-24-120.webp","title":"Portraits 200","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 200","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 500"},{"id":"seed-187-dsc08840-214bee0bd02b","src":"/photos/portraits/aisle-nine/aisle-nine-25-076.webp","title":"Portraits 201","width":3840,"height":2560,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 201","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 500"},{"id":"seed-188-dsc08841-2-d04b15e5ef45","src":"/photos/portraits/aisle-nine/aisle-nine-26-042.webp","title":"Portraits 202","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 202","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 500"},{"id":"seed-189-dsc08847-80e37c3295a7","src":"/photos/portraits/aisle-nine/aisle-nine-27-106.webp","title":"Portraits 203","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 203","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 500"},{"id":"seed-190-dsc08849-ea35811f2ad8","src":"/photos/portraits/aisle-nine/aisle-nine-28-133.webp","title":"Portraits 204","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 204","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 500"},{"id":"seed-191-dsc08852-fb459f51ae99","src":"/photos/portraits/aisle-nine/aisle-nine-29-101.webp","title":"Portraits 205","width":2560,"height":3840,"category":"portraits","featured":false,"projectId":null,"displayName":"Portraits 205","exif":"α7C II · 55mm · f/1.8 · 1/160s · ISO 500"},{"id":"seed-39-dsc08539-f2908a07b2a8","src":"/photos/landscapes/rockies/rockies-02-143.webp","title":"Landscapes 40","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 40","exif":"α7C II · 16mm · f/10 · 25s · ISO 100"},{"id":"seed-40-dsc08565-fbf76c54ee44","src":"/photos/landscapes/rockies/rockies-17-081.webp","title":"Landscapes 41","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 41","exif":"α7C II · 28mm · f/8 · 1/125s · ISO 100"},{"id":"seed-41-dsc08648-255badd90142","src":"/photos/landscapes/rockies/rockies-04-007.webp","title":"Landscapes 42","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 42","exif":"α7C II · 200mm · f/5.6 · 1/250s · ISO 250"},{"id":"seed-42-dsc08657-988559fcfd82","src":"/photos/landscapes/rockies/rockies-03-012.webp","title":"Landscapes 43","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 43","exif":"α7C II · 28mm · f/8 · 1/160s · ISO 160"},{"id":"seed-44-dsc08670-c16478b4712c","src":"/photos/landscapes/rockies/rockies-06-122.webp","title":"Landscapes 44","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 44","exif":"α7C II · 200mm · f/5.6 · 1/320s · ISO 160"},{"id":"seed-43-dsc08659-8407cea08834","src":"/photos/landscapes/rockies/rockies-16-152.webp","title":"Landscapes 45","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 45","exif":"α7C II · 200mm · f/5.6 · 1/500s · ISO 160"},{"id":"seed-45-dsc08701-98f59e8e55b0","src":"/photos/landscapes/rockies/rockies-05-061.webp","title":"Landscapes 46","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 46","exif":"α7C II · 65mm · f/7.1 · 1/250s · ISO 160"},{"id":"seed-46-dsc08708-ee13177fea63","src":"/photos/landscapes/rockies/rockies-07-018.webp","title":"Landscapes 47","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 47","exif":"α7C II · 120mm · f/5 · 1/80s · ISO 160"},{"id":"seed-47-dsc08710-bfca294bcdfa","src":"/photos/landscapes/rockies/rockies-08-151.webp","title":"Landscapes 48","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 48","exif":"α7C II · 73mm · f/5 · 1/320s · ISO 160"},{"id":"seed-54-dsc09039-8633ff0c62bc","src":"/photos/landscapes/rockies/rockies-14-010.webp","title":"Landscapes 49","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 49","exif":"α7C II · 42mm · f/5.6 · 30s · ISO 100"},{"id":"seed-53-dsc08970-26a324d20efe","src":"/photos/landscapes/rockies/rockies-12-104.webp","title":"Landscapes 50","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 50","exif":"α7C II · 16mm · f/8 · 1/160s · ISO 800"},{"id":"seed-55-dsc09040-8bbf81bc5258","src":"/photos/landscapes/rockies/rockies-15-064.webp","title":"Landscapes 51","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 51","exif":"α7C II · 45mm · f/3.5 · 30s · ISO 100"},{"id":"seed-48-dsc08851-674a84b9924b","src":"/photos/landscapes/rockies/rockies-09-146.webp","title":"Landscapes 52","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 52","exif":"α7C II · 82mm · f/8 · 1/250s · ISO 400"},{"id":"seed-49-dsc08886-b0b7e87ad74f","src":"/photos/landscapes/rockies/rockies-10-085.webp","title":"Landscapes 53","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 53","exif":"α7C II · 145mm · f/7.1 · 1/160s · ISO 400"},{"id":"seed-51-dsc08911-5e2b84b3dcf7","src":"/photos/landscapes/rockies/rockies-11-038.webp","title":"Landscapes 54","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 54","exif":"α7C II · 67mm · f/5.6 · 1/160s · ISO 160"},{"id":"seed-50-dsc08904-e11da3f62549","src":"/photos/landscapes/rockies/rockies-13-156.webp","title":"Landscapes 55","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 55","exif":"α7C II · 125mm · f/5.6 · 1/125s · ISO 160"},{"id":"seed-52-dsc08912-ee122e7c3b07","src":"/photos/landscapes/rockies/rockies-01-077.webp","title":"Landscapes 56","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 56","exif":"α7C II · 43mm · f/5.6 · 1/200s · ISO 160"},{"id":"add-north-harbour-01-159-d7cf9a19a8ee","src":"/photos/landscapes/north-harbour/north-harbour-01-159.webp","title":"Landscapes 57","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 57","exif":"α7C II · 28mm · f/8 · 1/250s · ISO 100"},{"id":"add-north-harbour-02-160-93a64fa72fbc","src":"/photos/landscapes/north-harbour/north-harbour-02-160.webp","title":"Landscapes 58","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 58","exif":"α7C II · 28mm · f/8 · 1/250s · ISO 100"},{"id":"add-north-harbour-03-161-0ba354547476","src":"/photos/landscapes/north-harbour/north-harbour-03-161.webp","title":"Landscapes 59","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 59","exif":"α7C II · 39mm · f/8 · 1/250s · ISO 100"},{"id":"add-north-harbour-04-162-6e6896fb9140","src":"/photos/landscapes/north-harbour/north-harbour-04-162.webp","title":"Landscapes 60","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 60","exif":"α7C II · 82mm · f/8 · 1/160s · ISO 100"},{"id":"add-north-harbour-05-163-1ee84fd49d0b","src":"/photos/landscapes/north-harbour/north-harbour-05-163.webp","title":"Landscapes 61","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 61","exif":"α7C II · 69mm · f/8 · 1/250s · ISO 125"},{"id":"add-north-harbour-06-164-a47aa058a8c7","src":"/photos/landscapes/north-harbour/north-harbour-06-164.webp","title":"Landscapes 62","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 62","exif":"α7C II · 39mm · f/8 · 1/200s · ISO 125"},{"id":"add-north-harbour-07-165-e2ca33dac947","src":"/photos/landscapes/north-harbour/north-harbour-07-165.webp","title":"Landscapes 63","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 63","exif":"α7C II · 35mm · f/8 · 1/400s · ISO 125"},{"id":"add-north-harbour-08-166-2dec9d4bf2f1","src":"/photos/landscapes/north-harbour/north-harbour-08-166.webp","title":"Landscapes 64","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 64","exif":"α7C II · 28mm · f/8 · 1/250s · ISO 160"},{"id":"add-north-harbour-09-167-01ed27022365","src":"/photos/landscapes/north-harbour/north-harbour-09-167.webp","title":"Landscapes 65","width":2560,"height":3840,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 65","exif":"α7C II · 38mm · f/5.6 · 1/500s · ISO 200"},{"id":"add-afterglow-01-168-ce27f90342a9","src":"/photos/landscapes/afterglow/afterglow-01-168.webp","title":"Landscapes 66","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 66","exif":"α7C II · 200mm · f/5.6 · 1/500s · ISO 400"},{"id":"add-afterglow-02-169-35aa6b580013","src":"/photos/landscapes/afterglow/afterglow-02-169.webp","title":"Landscapes 67","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 67","exif":"α7C II · 98mm · f/4.5 · 1/250s · ISO 100"},{"id":"add-afterglow-03-170-4461a842b217","src":"/photos/landscapes/afterglow/afterglow-03-170.webp","title":"Landscapes 68","width":3072,"height":3072,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 68","exif":"α7C II · 68mm · f/8 · 1/200s · ISO 400"},{"id":"add-afterglow-04-171-3bd3f7e2840a","src":"/photos/landscapes/afterglow/afterglow-04-171.webp","title":"Landscapes 69","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 69","exif":"α7C II · 102mm · f/4.5 · 1/15s · ISO 100"},{"id":"add-afterglow-05-172-d7da39373484","src":"/photos/landscapes/afterglow/afterglow-05-172.webp","title":"Landscapes 70","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 70","exif":"α7C II · 72mm · f/4 · 1/640s · ISO 3200"},{"id":"add-afterglow-06-173-c708b997da7d","src":"/photos/landscapes/afterglow/afterglow-06-173.webp","title":"Landscapes 71","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 71","exif":"α7C II · 200mm · f/6.3 · 1/100s · ISO 100"},{"id":"add-afterglow-07-174-eabeb1c84697","src":"/photos/landscapes/afterglow/afterglow-07-174.webp","title":"Landscapes 72","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 72","exif":"α7C II · 28mm · f/5.6 · 1/160s · ISO 50"},{"id":"add-afterglow-08-175-042844eee885","src":"/photos/landscapes/afterglow/afterglow-08-175.webp","title":"Landscapes 73","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 73","exif":"α7C II · 45mm · f/4.5 · 1/250s · ISO 400"},{"id":"add-deep-green-01-176-713946c1e26c","src":"/photos/landscapes/deep-green/deep-green-01-176.webp","title":"Landscapes 74","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 74","exif":"α7C II · 28mm · f/2.8 · 1/640s · ISO 100"},{"id":"add-deep-green-02-177-c80091925f64","src":"/photos/landscapes/deep-green/deep-green-02-177.webp","title":"Landscapes 75","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 75","exif":"α7C II · 143mm · f/5.6 · 1/320s · ISO 200"},{"id":"add-deep-green-03-178-bfddea6d19b0","src":"/photos/landscapes/deep-green/deep-green-03-178.webp","title":"Landscapes 76","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 76","exif":"α7C II · 78mm · f/6.3 · 1/160s · ISO 400"},{"id":"add-deep-green-04-179-04d90d66b900","src":"/photos/landscapes/deep-green/deep-green-04-179.webp","title":"Landscapes 77","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 77","exif":"α7C II · 28mm · f/9 · 1/250s · ISO 800"},{"id":"add-deep-green-05-180-3e3f56ee42d1","src":"/photos/landscapes/deep-green/deep-green-05-180.webp","title":"Landscapes 78","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 78","exif":"α7C II · 28mm · f/8 · 1/100s · ISO 100"},{"id":"add-deep-green-06-181-30ffa5445f6f","src":"/photos/landscapes/deep-green/deep-green-06-181.webp","title":"Landscapes 79","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 79","exif":"α7C II · 28mm · f/8 · 1/250s · ISO 400"},{"id":"add-deep-green-07-182-cc1a181d8697","src":"/photos/landscapes/deep-green/deep-green-07-182.webp","title":"Landscapes 80","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 80","exif":"α7C II · 28mm · f/8 · 1/160s · ISO 100"},{"id":"add-open-water-01-183-4cad85b533cc","src":"/photos/landscapes/open-water/open-water-01-183.webp","title":"Landscapes 81","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 81","exif":"α7C II · 132mm · f/5.6 · 1/320s · ISO 100"},{"id":"add-open-water-02-184-f913c64af710","src":"/photos/landscapes/open-water/open-water-02-184.webp","title":"Landscapes 82","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 82","exif":"α7C II · 118mm · f/5 · 1/640s · ISO 400"},{"id":"add-open-water-03-185-79e30412d9e1","src":"/photos/landscapes/open-water/open-water-03-185.webp","title":"Landscapes 83","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 83","exif":"α7C II · 28mm · f/5 · 1/400s · ISO 400"},{"id":"add-open-water-04-186-4145aa290008","src":"/photos/landscapes/open-water/open-water-04-186.webp","title":"Landscapes 84","width":3610,"height":2407,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 84","exif":"α7C II · 28mm · f/4 · 1/100s · ISO 3200"},{"id":"add-open-water-05-187-cf71bb80d2eb","src":"/photos/landscapes/open-water/open-water-05-187.webp","title":"Landscapes 85","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 85","exif":"α7C II · 50mm · f/3.5 · 1/1000s · ISO 100"},{"id":"add-open-water-06-188-1076079620a7","src":"/photos/landscapes/open-water/open-water-06-188.webp","title":"Landscapes 86","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 86","exif":"α7C II · 36mm · f/7.1 · 1/125s · ISO 100"},{"id":"add-open-water-07-189-899ca2613ca1","src":"/photos/landscapes/open-water/open-water-07-189.webp","title":"Landscapes 87","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 87","exif":"α7C II · 70mm · f/5.6 · 1/60s · ISO 320"},{"id":"add-open-water-08-190-4a4fa9cd33d7","src":"/photos/landscapes/open-water/open-water-08-190.webp","title":"Landscapes 88","width":3476,"height":2317,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 88","exif":"α7C II · 200mm · f/5.6 · 1/640s · ISO 100"},{"id":"add-open-water-09-191-450290fe3568","src":"/photos/landscapes/open-water/open-water-09-191.webp","title":"Landscapes 89","width":3840,"height":2560,"category":"landscapes","featured":false,"projectId":null,"displayName":"Landscapes 89","exif":"α7C II · 200mm · f/5.6 · 1/500s · ISO 100"},{"id":"add-side-streets-01-192-ca1279652a25","src":"/photos/street/side-streets/side-streets-01-192.webp","title":"Street 9","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 9","exif":"α7C II · 29mm · f/2.8 · 1/1250s · ISO 100"},{"id":"add-side-streets-02-193-76e495780d94","src":"/photos/street/side-streets/side-streets-02-193.webp","title":"Street 10","width":3839,"height":2559,"category":"street","featured":false,"projectId":null,"displayName":"Street 10","exif":"α7C II · 81mm · f/4.5 · 1/125s · ISO 1000"},{"id":"add-side-streets-03-194-e85dae8bf94e","src":"/photos/street/side-streets/side-streets-03-194.webp","title":"Street 11","width":2560,"height":3840,"category":"street","featured":false,"projectId":null,"displayName":"Street 11","exif":"α7C II · 61mm · f/4 · 1/500s · ISO 100"},{"id":"add-side-streets-04-195-7f936e14689f","src":"/photos/street/side-streets/side-streets-04-195.webp","title":"Street 12","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 12","exif":"α7C II · 35mm · f/5.6 · 1/320s · ISO 100"},{"id":"add-side-streets-05-196-c99c4e41f272","src":"/photos/street/side-streets/side-streets-05-196.webp","title":"Street 13","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 13","exif":"α7C II · 33mm · f/3.2 · 1/250s · ISO 400"},{"id":"add-side-streets-06-197-501ef3c6fe87","src":"/photos/street/side-streets/side-streets-06-197.webp","title":"Street 14","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 14","exif":"α7C II · 28mm · f/2.8 · 1/60s · ISO 1600"},{"id":"add-side-streets-07-198-3c6359102169","src":"/photos/street/side-streets/side-streets-07-198.webp","title":"Street 15","width":2560,"height":3840,"category":"street","featured":false,"projectId":null,"displayName":"Street 15","exif":"α7C II · 142mm · f/5 · 1/200s · ISO 800"},{"id":"add-side-streets-08-199-fcee05f3139e","src":"/photos/street/side-streets/side-streets-08-199.webp","title":"Street 16","width":2560,"height":3840,"category":"street","featured":false,"projectId":null,"displayName":"Street 16","exif":"α7C II · 30mm · f/2.8 · 1/250s · ISO 400"},{"id":"add-side-streets-09-200-d411b57d21a5","src":"/photos/street/side-streets/side-streets-09-200.webp","title":"Street 17","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 17","exif":"α7C II · 67mm · f/6.3 · 1/500s · ISO 400"},{"id":"add-side-streets-10-201-34776ddc3486","src":"/photos/street/side-streets/side-streets-10-201.webp","title":"Street 18","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 18","exif":"α7C II · 28mm · f/6.3 · 1/160s · ISO 100"},{"id":"add-side-streets-11-202-cac5b01f8592","src":"/photos/street/side-streets/side-streets-11-202.webp","title":"Street 19","width":3840,"height":2560,"category":"street","featured":false,"projectId":null,"displayName":"Street 19","exif":"α7C II · 42mm · f/8 · 1/400s · ISO 400"},{"id":"add-side-streets-12-203-e7a97f6f20ea","src":"/photos/street/side-streets/side-streets-12-203.webp","title":"Street 20","width":2560,"height":3840,"category":"street","featured":false,"projectId":null,"displayName":"Street 20","exif":"α7C II · 28mm · f/3.2 · 1/30s · ISO 200"}];
+window.TIMYAN_PROJECTS = [];
+window.TIMYAN_HAS_IMPORTED = true;
+</script>
+<script>
+const SITE='.';
+document.getElementById('mark').src=SITE+'/assets/timyan-ty-mark.svg';
+
+/* ------------------------------------------------------------------
+   CONTENT. Everything below is PLACEHOLDER copy: titles, places, dates,
+   captions and camera data are invented to look real. Replace freely.
+   Photo refs: S=Street, L=Landscapes, P=Portraits, W=Weddings + the
+   number in the photo's current title on the live site.
+   Blocks: full | row | solo(left/right/center) | strip | say
+------------------------------------------------------------------- */
+const CH=[
+ {id:'red-ground',title:'Red Ground',zh:'满地红',genre:'Street',place:'Chaoshan, Guangdong',date:'Mar 2026',
+  bg:'#150807',fg:'#f4e8e1',ac:'#ff4a36',cover:'S3',
+  intro:'By three in the afternoon the firecrackers had turned the square red from one wall to the other. People stood around in it talking and filming, stepping over the spent boxes. I shot for <span class="k">half an hour</span>, and in my last frame there is still smoke in front of the temple.',
+  blocks:[['full','S3'],['say','Peace to the whole village.','合社平安'],['row','S1','S7'],['solo','S2','right'],['row','S5','S6'],['solo','S4','left'],['full','S8']]},
+ {id:'garden',title:'Garden',zh:'园',genre:'Portrait',place:'Suzhou, Jiangsu',date:'Jun 2026',
+  bg:'#0e1812',fg:'#e9efe6',ac:'#b9d3a4',cover:'P9',pos:'50% 60%',
+  intro:'She wore a white qipao and carried a round fan, and against the dark wood of the pavilions <span class="k">the dress looked lit from inside</span>. We started at a window just after four on a June afternoon and finished by the pond at half past five.',
+  blocks:[['full','P8'],['row','P1','P2','P7'],['row','P4','P5','P6'],['full','P9'],['row','P10','P11','P12'],['row','P13','P14']]},
+ {id:'last-light',title:'Last Light',genre:'Landscape',place:'Brighton, England',date:'Mar 2025',
+  bg:'#1c110a',fg:'#f6e7d6',ac:'#ff8a3c',cover:'L38',
+  intro:'I walked the beach west from the Palace Pier for the last forty minutes of a March day, while the light went from silver to orange. At two minutes past six <span class="k">the sun reached the sea</span>.',
+  blocks:[['full','L27'],['row','L28','L29'],['row','L30','L31','L34'],['solo','L36','left'],['solo','L32','right'],['row','L33','L35'],['full','L37'],['row','L38','L39']]},
+ {id:'class-of',title:'Class Of',zh:'毕业',genre:'Portrait',place:'Nanjing, Jiangsu',date:'Jun 2026',
+  bg:'#f3efe6',fg:'#151a22',ac:'#12408c',cover:'P37',
+  intro:'They had the lecture hall to themselves at ten in the morning and spent five minutes clowning around in the wooden seats before we went out under the trees. It was probably <span class="k">the last time</span> either of them sat in that room with nothing to write down.',
+  blocks:[['full','P36'],['row','P37','P38'],['row','P41','P48'],['row','P49','P50'],['solo','P52','center'],['row','P75','P85','P123'],['row','P117','P118'],['row','P126','P128']]},
+ {id:'rockies',title:'Rockies, in Winter',genre:'Landscape',place:'Banff, Alberta',date:'Nov 2026',
+  bg:'#0a1420',fg:'#e3ecf4',ac:'#7fc4ff',cover:'L41',
+  intro:'I had two days in November, four hours’ drive from Edmonton. The lakes hadn’t frozen yet and still held <span class="k">that blue</span>, with snow on the roofs and along the roads. The first frame is a 25-second exposure before sunrise, and the last is the Banff Springs after dark, half a minute long.',
+  blocks:[['full','L56'],['row','L40','L43'],['row','L42','L46'],['say','I also met two locals.'],['row','L44','L47'],['full','L48'],['row','L52','L53','L54'],['row','L50','L55'],['row','L49','L51'],['full','L45'],['solo','L41','center']]},
+ {id:'aisle-nine',title:'Aisle Nine',zh:'宜家',genre:'Portrait',place:'Nanjing, Jiangsu',date:'Apr 2026',
+  bg:'#f1eee8',fg:'#17140f',ac:'#0b52a8',cover:'P194',pos:'50% 20%',
+  intro:'We spent almost five hours at IKEA, from four in the afternoon until nearly nine. Outside we had the blue wall, the car park and the lawn. After dark we moved into the self-serve warehouse and <span class="k">borrowed a trolley</span>.',
+  blocks:[['full','P166'],['row','P167','P168','P169'],['row','P171','P173'],['row','P175','P177','P178'],['say','Around five he swapped the leather jacket for a cardigan.'],['row','P179','P180','P182','P187'],['row','P189','P190','P191'],['solo','P193','left'],['row','P194','P195'],['strip','P196','P197','P198','P199','P200','P201','P202','P203','P204','P205']]},
+ {id:'blue-hour',title:'Blue Hour',genre:'Portrait',place:'Nanjing, Jiangsu',date:'May 2026',
+  bg:'#060b1c',fg:'#dfe6fb',ac:'#ffb057',cover:'P17',pos:'50% 88%',
+  intro:'It was nearly ten at night, and the tower behind them was lit all the way up. In that light every frame needed a long exposure, so they had to keep still. The last one took eight seconds, which is <span class="k">a long time to hold hands</span> without moving.',
+  blocks:[['row','P15','P16','P17','P18']]},
+ {id:'h-and-k',title:'H & K',zh:'囍',genre:'Wedding',place:'Hangzhou, Zhejiang',date:'Mar 2026',
+  bg:'#efe8dc',fg:'#2a211a',ac:'#a8402d',cover:'W16',pos:'50% 40%',
+  intro:'The cherry trees outside the windows were <span class="k">in full bloom</span> that day, so we spent the first hour with just the two of them, mostly by the glass. The cupcakes and the champagne tower came after five, and the speeches much later.',
+  blocks:[['solo','W1','center'],['row','W2','W3','W4','W5'],['row','W6','W7','W8'],['say','At a quarter to five he kissed her hand.'],['row','W9','W10'],['row','W11','W12'],['full','W13'],['row','W15','W17','W18'],['full','W16'],['row','W19','W21']]},
+ {id:'gilt',title:'Gilt',genre:'Portrait',place:'Studio, Nanjing',date:'May 2026',
+  bg:'#191106',fg:'#f5e6c8',ac:'#f0b545',cover:'P21',pos:'50% 22%',
+  intro:'This one was a costume shoot on a May evening. She came as someone made mostly of gold, and the studio had a set with white columns and gold drapes, and <span class="k">a small library</span> with an old telephone.',
+  blocks:[['row','P19','P20','P21']]},
+ {id:'north-harbour',title:'North Harbour',zh:'港',genre:'Landscape',place:'Iceland',date:'Jul – Aug 2026',
+  bg:'#0b151c',fg:'#e2eaee',ac:'#e8553b',cover:'L62',
+  intro:'I photographed two harbours nine days apart. Reykjavík came first, on a bright afternoon at the end of July with the tour boats tied up and the Coast Guard in. Then Stykkishólmur at eight in the evening, when in August <span class="k">the light still has two hours to go</span>.',
+  blocks:[['full','L57'],['row','L58','L59'],['solo','L60','right'],['full','L61'],['row','L62','L63'],['solo','L64','left'],['solo','L65','center']]},
+ {id:'deep-green',title:'Deep Green',zh:'深绿',genre:'Landscape',place:'Iceland · Sweden · Latvia',date:'Jul – Aug 2026',
+  bg:'#0a120c',fg:'#e3ebe2',ac:'#d9b45a',cover:'L79',
+  intro:'In Iceland I kept stopping for the green: knee-high grass under a basalt wall, a path worn through a field, a white plane lying in a valley. The week before, in Sweden, it was <span class="k">a darker green</span>, in a long avenue of trees and on a lake with a floating diving tower. The last frame is from Riga.',
+  blocks:[['full','L77'],['row','L78','L80'],['solo','L79','center'],['row','L74','L75'],['solo','L76','left']]},
+ {id:'afterglow',title:'Afterglow',zh:'余晖',genre:'Landscape',place:'Türkiye · Iceland',date:'Jul – Aug 2026',
+  bg:'#1d1410',fg:'#f7e9dc',ac:'#f08c6a',cover:'L72',
+  intro:'Most evenings in Istanbul I ended up by the water around eight, watching the sun go down behind the old city while the ferries crossed in front of it. The other two frames are a sunrise over Cappadocia with the balloons already up, and a sunset in Iceland at <span class="k">a quarter past ten at night</span>.',
+  blocks:[['full','L66'],['row','L67','L68'],['row','L69','L70'],['solo','L71','right'],['full','L72'],['solo','L73','center']]},
+ {id:'open-water',title:'Open Water',zh:'海',genre:'Landscape',place:'Türkiye · Sweden · Iceland',date:'Jul – Aug 2026',
+  bg:'#08131c',fg:'#dde9f0',ac:'#5fc9c2',cover:'L85',
+  intro:'I spent the first evening of the trip by the Bosphorus, watching the ferries. After that I kept finding water, whether it was the lagoon at Ölüdeniz seen from high up at breakfast time or Stockholm’s waterfront at nine at night. In Iceland it was a row of <span class="k">seals lying flat on the rocks</span>.',
+  blocks:[['full','L81'],['row','L82','L83'],['solo','L84','left'],['full','L85'],['row','L86','L87'],['row','L88','L89']]},
+ {id:'side-streets',title:'Side Streets',zh:'巷',genre:'Street',place:'Türkiye · Sweden · Iceland',date:'Jul – Aug 2026',
+  bg:'#dcdfe0',fg:'#15181a',ac:'#2f6f8f',cover:'S9',
+  intro:'Three cities on foot. In Istanbul, Galatasaray’s red and yellow was still strung over İstiklal, and the cats had the doorways. In Stockholm’s old town I found a lane with nobody in it at half past seven in the evening, and in Reykjavík <span class="k">the pond had more swans than people</span>.',
+  blocks:[['full','S9'],['row','S10','S11'],['solo','S12','right'],['row','S13','S14'],['row','S15','S16'],['row','S17','S18'],['solo','S19','left'],['solo','S20','center']]},
+ {id:'grey-sea',title:'Grey Sea',genre:'Landscape',place:'Dublin Bay, Ireland',date:'Mar 2025',
+  bg:'#1a2428',fg:'#dfe6e6',ac:'#4fb3d9',cover:'L22',
+  intro:'The cloud sat low over the bay that evening and never broke, so the sunset happened somewhere above it. I photographed <span class="k">the grey</span> instead, from the Poolbeg chimneys across the water to two friends who couldn’t keep their hair out of their faces.',
+  blocks:[['full','L9'],['row','L10','L15'],['row','L14','L22'],['full','L16'],['row','L18','L21'],['solo','L13','right']]},
+ {id:'in-between',title:'In Between',genre:'Travel',place:'Tokyo · London · wherever',date:'2025 – 2026',
+  bg:'#e9e8e4',fg:'#161616',ac:'#c2410c',cover:'L6',
+  intro:'Some frames never fit a chapter. These come from London on a March morning, from Mount Fuji before sunrise in December and Tokyo three days later, and from <span class="k">one evening in July</span> that I spent on the clouds.',
+  blocks:[['solo','L23','center'],['full','L6'],['row','L7','L8'],['solo','L25','left'],['say','I looked up for half an hour.'],['row','L1','L2','L3'],['row','L4','L5']]},
+];
+const CAP={
+ S3:'The crowd at the stage, standing on everything the firecrackers left behind.',
+ S2:'A man in a denim jacket picks his way between the spent fireworks.',
+ S4:'Outside the temple, a man sits on his motorbike with his sunglasses on and red paper under the tyres.',
+ S8:'An old man carries a bucket through the smoke in front of the temple.',
+ L9:'The light at the end of the pier was already on at ten to six.',
+ L15:'A bird crossed the frame while I was photographing the waves.',
+ L16:'Three people on a bench, looking at the same grey water I was.',
+ L13:'Two blue benches by the water, and nobody on them.',
+ P8:'She stands at the far end of the courtyard, small between the dark pillars.',
+ P9:'I took the same frame a minute later, after she lifted the fan.',
+ L27:'The Palace Pier at half past five, while the sea was still blue.',
+ L36:'Four skaters under the pier who stopped for one photo.',
+ L32:'Me at arm’s length, a quarter to six.',
+ L37:'Two people walking the waterline a few minutes before sunset.',
+ P36:'Chins in their hands, the way you sit when a lecture runs long.',
+ P52:'The last frame inside, at ten past ten.',
+ L56:'Mid-afternoon on the second day. The dock was empty, and so was the lake.',
+ L48:'The road in mid-afternoon, with snow along both edges and none in the middle.',
+ L45:'The Chateau from across Lake Louise, with the ski runs already white behind it.',
+ L41:'Lake Louise before noon, the glacier at the far end and the water still open.',
+ P166:'Four in the afternoon, against the blue wall under the 宜家家居 sign.',
+ P193:'Ten past eight, under the exit sign, before we went into the warehouse.',
+ P194:'He sits folded into a shopping trolley between the shelves.',
+ W1:'A quarter past four, the first frame of the day, taken from across the room.',
+ W13:'The dessert table at five, before anyone had touched it.',
+ W16:'Pouring the champagne together, both of them watching the top glass.',
+ L57:'Reykjavík’s old harbour at half past two, the tour boats all in.',
+ L60:'An old boat tied up in front of Harpa, the concert hall.',
+ L61:'Stykkishólmur at ten to eight, with the lighthouse up on its island.',
+ L64:'The town and its white church behind the harbour, a quarter past eight.',
+ L65:'A boat heading out of the harbour at twenty past eight.',
+ L77:'Long grass under the basalt wall, the first of August.',
+ L79:'A white plane lying in a green valley, a few minutes before four.',
+ L74:'A long avenue of trees in Sweden.',
+ L75:'Children on a floating diving platform on a lake in Sweden.',
+ L76:'In Riga, a woman with her bike and a small dog sitting up in the front basket.',
+ L66:'Ten past eight on the first evening, the sun almost down beside the lighthouse.',
+ L71:'At eight the sun came in low enough to light every bottle on the shelf.',
+ L72:'Cappadocia just before six in the morning, with the balloons already up and the sun over the ridge.',
+ L73:'Somewhere on the west coast, the sun going down beside a flat-topped mountain.',
+ L81:'The Bosphorus from up high, with a ferry heading out past the island.',
+ L84:'The next night, a little before nine, with the ferries lit up at the pier.',
+ L85:'Ölüdeniz from high above, twenty to nine in the morning.',
+ S9:'İstiklal at half past four on the first afternoon, under the pennants.',
+ S12:'Two men out on a rooftop, with the city and the water behind them.',
+ S19:'Swans and geese at the pond in Reykjavík, and someone’s white socks.',
+ S20:'A pink corner building at a quarter to ten at night, still light enough to see the colour.',
+ L23:'Checking which way was south on a London pavement.',
+ L6:'Mount Fuji at twenty past six on a December morning, before the sun was up.',
+};
+
+/* ---------- data wiring ---------- */
+const CAT={S:'Street',L:'Landscapes',P:'Portraits',W:'Weddings'};
+const PH={},REFOF={};
+(window.TIMYAN_PHOTOS||[]).forEach(p=>{const k=Object.keys(CAT).find(k=>CAT[k].toLowerCase()===p.category);
+  const n=(p.title.match(/\d+/)||[])[0]; if(k&&n){PH[k+n]=p;REFOF[p.id]=k+n;}});
+const byId={},WHERE={};
+CH.forEach((c,i)=>{byId[c.id]=c;c.i=i;c.frames=[];
+  c.blocks.forEach(b=>b.slice(1).forEach(r=>{if(PH[r]&&!c.frames.includes(r)){c.frames.push(r);WHERE[r]=c;}}));});
+const url=r=>SITE+PH[r].src, two=n=>String(n).padStart(2,'0');
+/* camera settings read from the original file's EXIF; '' when the original wasn't found */
+function exif(r){return PH[r].exif||'';}
+
+/* ---------- pieces ---------- */
+function fig(r,showCap){const p=PH[r];if(!p)return'';const c=WHERE[r],ar=(p.width/p.height).toFixed(4);
+  const n=c?`${two(c.frames.indexOf(r)+1)} / ${two(c.frames.length)}`:p.title;
+  const alt=(CAP[r]||(c?`${c.title}, frame ${c.frames.indexOf(r)+1}`:p.title)).replace(/"/g,'&quot;');
+  return `<figure class="ph${ar<1?' tall':''}" style="--ar:${ar}" data-ref="${r}" tabindex="0" role="button" aria-label="Open: ${alt}">
+    <div class="frame" style="aspect-ratio:${p.width}/${p.height}"><img loading="lazy" decoding="async" src="${url(r)}" alt="${alt}" onload="this.classList.add('ok')"></div>
+    ${showCap===false?'':`<figcaption><span class="n">${n}</span>${CAP[r]&&showCap?`<span>${CAP[r]}</span>`:''}</figcaption>`}</figure>`;}
+function block(b){const [t,...a]=b;
+  if(t==='full')return`<div class="blk full">${fig(a[0],true)}</div>`;
+  if(t==='solo')return`<div class="blk pad solo ${a[1]||'center'}">${fig(a[0],true)}</div>`;
+  if(t==='say')return`<div class="blk say"><p>${a[1]?`<span class="zh" lang="zh">${a[1]}</span>`:''}${a[0]}</p></div>`;
+  const f=a.filter(r=>PH[r]);if(!f.length)return'';
+  if(t==='strip')return`<div class="blk strip">${f.map(r=>fig(r)).join('')}</div>`;
+  const stack=f.length===2&&f.every(r=>PH[r].width/PH[r].height>1.2);
+  const ars=f.map(r=>PH[r].width/PH[r].height),stackm=f.length===2&&Math.min(...ars)/(ars[0]+ars[1])*330<140;
+  return`<div class="blk pad"><div class="row${f.length>2?' many':''}${stack?' stack':''}${stackm&&!stack?' stackm':''}">${f.map(r=>fig(r)).join('')}</div></div>`;}
+const zh=(c,cls='')=>c.zh?`<span class="zh ${cls}" lang="zh">${c.zh}</span>`:'';
+const foot=()=>`<footer class="site mono"><span>© 2026 Timyan · Edmonton, Canada</span><span class="dim">Rest of me: still loading<span class="ld" aria-hidden="true"></span></span><a href="#about">Contact</a></footer>`;
+
+/* ---------- views ---------- */
+const app=document.getElementById('app');let heroT;
+function theme(bg,fg,ac){const s=document.body.style;s.setProperty('--bg',bg);s.setProperty('--fg',fg);s.setProperty('--ac',ac);
+  const h=bg.replace('#','').replace(/^(.)(.)(.)$/,'$1$1$2$2$3$3'),n=parseInt(h,16);
+  document.body.classList.toggle('dk',((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)<128);}
+const cn=document.getElementById('cn'),cm=document.getElementById('cm'),cmb=document.getElementById('cmb');
+const setOver=b=>document.body.classList.toggle('over',b);let offScroll=null;
+const menu=o=>{cm.hidden=!o;cmb.setAttribute('aria-expanded',o);};
+cmb.onclick=e=>{e.stopPropagation();menu(cm.hidden);};
+addEventListener('click',e=>{if(!cm.hidden&&!cm.contains(e.target))menu(false);});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);});
+
+/* Home: one fixed screen. The chapter list drives the background; it also advances on its own when idle. */
+function home(){theme('#000','#efece6','#ff4a36');setOver(true);document.title='Timyan — Photographs';
+  app.innerHTML=`<section class="home">
+    ${CH.map(c=>`<img class="slide" alt="" decoding="async" style="object-position:${c.pos||'center'};transform-origin:${c.pos||'center'}">`).join('')}
+    <div class="shade"></div>
+    <div class="hl" tabindex="0"><h1>Timyan</h1>
+      <p class="who">Photographer in Edmonton, Canada. I shoot in chapters, not albums: ${CH.length} small stories from streets, coastlines, friends and one wedding. <a href="#about">About me&nbsp;→</a></p></div>
+    <nav class="hr" aria-label="Chapters">
+      ${CH.map(c=>`<a class="hc" href="#${c.id}" data-i="${c.i}"><span class="mono">${two(c.i+1)}</span><span class="t">${c.title}${zh(c)}</span></a>`).join('')}
+      <div class="hm mono" id="hm"></div>
+    </nav></section>`;
+  const slides=[...app.querySelectorAll('.slide')],rows=[...app.querySelectorAll('.hc')],hm=document.getElementById('hm'),nav=app.querySelector('.hr');
+  let sel=0,tok=0,paused=false;
+  const prep=i=>{const im=slides[i];if(!im.getAttribute('src'))im.src=url(CH[i].cover);return im.decode().catch(()=>{});};
+  const show=async i=>{sel=i;const my=++tok,c=CH[i];
+    rows.forEach((r,j)=>r.classList.toggle('on',j===i));
+    hm.textContent=`${c.genre} · ${c.place} · ${c.date} · ${c.frames.length} frames →`;
+    await prep(i);if(my!==tok||!slides[0].isConnected)return;   /* swap only once the image is decoded: no pop-in */
+    slides.forEach((s,j)=>s.classList.toggle('on',j===i));prep((i+1)%CH.length);};
+  rows.forEach((r,i)=>{const on=()=>{paused=true;if(sel!==i)show(i);};r.addEventListener('mouseenter',on);r.addEventListener('focus',on);});
+  nav.addEventListener('mouseleave',()=>paused=false);
+  show(0);heroT=setInterval(()=>{if(!paused&&!document.hidden)show((sel+1)%CH.length);},6000);
+}
+function chapter(c){theme(c.bg,c.fg,c.ac);document.title=`${c.title} — Timyan`;const nx=CH[(c.i+1)%CH.length];
+  app.innerHTML=`
+  <div class="chap" id="chap">
+  <section class="cover"><div class="img" style="background-image:url('${url(c.cover)}');background-position:${c.pos||'center'}"></div>
+    ${zh(c,'vz')}
+    <div class="in"><div><span class="mono">Chapter ${two(c.i+1)} · ${c.genre}</span><h1>${c.title}</h1></div>
+    <div class="meta mono"><span>${c.place}</span><span>${c.date}</span><span>${c.frames.length} frames</span></div></div></section>
+  <section class="intro"><span class="mono dim">${c.place}<br>${c.date}</span><p>${c.intro}</p></section>
+  ${c.blocks.map(block).join('')}
+  <a class="next" href="#${nx.id}"><div class="img" style="background-image:url('${url(nx.cover)}');background-position:${nx.pos||'center'}"></div>
+    <div class="in"><span class="mono">Next · Chapter ${two(nx.i+1)}</span><b>${nx.title}${nx.zh?` <span class="zh" lang="zh" style="font-size:.4em;font-weight:600">${nx.zh}</span>`:''}</b><span class="mono">${nx.place}</span></div><span class="go" aria-hidden="true">→</span></a>
+  </div><div class="prog" id="prog"></div><span class="hint mono" id="hint">Scroll or use ← → keys</span>
+  ${foot()}`;
+  /* desktop: the chapter runs sideways; a normal mouse wheel drives it */
+  const el=document.getElementById('chap'),bar=document.getElementById('prog'),hint=document.getElementById('hint');
+  let target=0,raf=0;
+  const glide=()=>{const d=target-el.scrollLeft;if(Math.abs(d)<1){raf=0;return;}el.scrollLeft+=d*.18;raf=requestAnimationFrame(glide);};
+  el.addEventListener('wheel',e=>{if(!DESK.matches||e.ctrlKey)return;
+    if(Math.abs(e.deltaY)>=Math.abs(e.deltaX)){e.preventDefault();if(!raf)target=el.scrollLeft;
+      target=Math.max(0,Math.min(el.scrollWidth-el.clientWidth,target+e.deltaY*(e.deltaMode?40:1)*1.4));if(!raf)raf=requestAnimationFrame(glide);}},{passive:false});
+  el.addEventListener('scroll',()=>{bar.style.transform=`scaleX(${el.scrollLeft/Math.max(1,el.scrollWidth-el.clientWidth)})`;if(el.scrollLeft>40)hint.classList.add('gone');upd();},{passive:true});
+  /* header: chapter position + prev/next, and transparent only while the cover is under it */
+  const pv=CH[(c.i-1+CH.length)%CH.length];
+  cn.innerHTML=`<a href="#${pv.id}" aria-label="Previous chapter: ${pv.title}" title="${pv.title}">←</a><span><b>${two(c.i+1)}</b> / ${two(CH.length)}<span class="ttl"> · ${c.title}</span></span><a href="#${nx.id}" aria-label="Next chapter: ${nx.title}" title="${nx.title}">→</a>`;
+  cm.querySelectorAll('a[data-id]').forEach(a=>a.classList.toggle('cur',a.dataset.id===c.id));
+  const upd=()=>setOver(DESK.matches?el.scrollLeft<10:scrollY<innerHeight-70);
+  offScroll=upd;addEventListener('scroll',upd,{passive:true});upd();
+}
+const DESK=matchMedia('(min-width:701px) and (min-height:520px)');
+addEventListener('keydown',e=>{const el=document.getElementById('chap');if(!el||!DESK.matches||lb.classList.contains('open'))return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();el.scrollBy({left:(e.key==='ArrowRight'?1:-1)*innerWidth*.7,behavior:'smooth'});}});
+function indexView(f){theme('#f4f2ed','#141413','#c2410c');document.title='Index — Timyan';
+  const cats=['all','street','portraits','landscapes','weddings'];f=cats.includes(f)?f:'all';
+  const seen=new Set(),list=TIMYAN_PHOTOS.filter(p=>(f==='all'||p.category===f)&&REFOF[p.id]);
+  app.innerHTML=`<section class="page"><h1>Index</h1>
+    <nav class="chips mono" aria-label="Filter">${cats.map(k=>`<a href="#index-${k}" ${k===f?'aria-current="true"':''}>${k} ${k==='all'?TIMYAN_PHOTOS.length:TIMYAN_PHOTOS.filter(p=>p.category===k).length}</a>`).join('')}</nav>
+    <div class="grid">${list.map(p=>fig(REFOF[p.id],false)).join('')}</div></section>${foot()}`;
+}
+
+function about(){theme('#ecebe6','#151514','#c2410c');document.title='About — Timyan';
+  app.innerHTML=`<section class="page"><h1>About</h1><div class="about">
+    <div><img src="${SITE}/assets/about-portrait.webp" width="2000" height="1333" alt="Timyan smiling by a lake, with snow-covered mountains behind him" decoding="async" style="display:block;width:100%;height:auto"><p class="mono dim" style="margin-top:10px">Self-portrait, arm’s length.</p></div>
+    <div><p class="lede">I’m Timyan, a photographer based in Edmonton. I shoot streets, people, coastlines and the occasional wedding, and I’m mostly interested in what happens just after the obvious picture.</p>
+      <div class="body"><p>I’m drawn to natural expressions, quiet gestures and the details that give a moment its character. I’d rather come home with eight frames that belong together than eighty that don’t, which is why this site is organised by chapter and not by genre.</p>
+      <p>You’re looking at roughly a third of me. The other two-thirds are still rendering, and they involve fewer cameras and a lot more undo.</p></div>
+      <dl class="facts mono"><dt>Based</dt><dd>Edmonton, Canada</dd>
+        <dt>Route so far</dt><dd class="route"><span>Guangdong</span><span>Suzhou</span><span>Dublin</span><span>Brighton</span><span>London</span><span>Tokyo</span><span>Banff</span><span>Edmonton</span></dd>
+        <dt>Camera</dt><dd>Sony α7C II · 16 / 55 / 28–200</dd>
+        <dt>Available for</dt><dd>Portraits · Weddings · Editorial</dd>
+        <dt>Write to</dt><dd><a href="mailto:akazhengyi@gmail.com">akazhengyi@gmail.com</a></dd></dl>
+    </div></div></section>${foot()}`;
+}
+
+/* ---------- router, reveal, lightbox ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}}),{rootMargin:'0px 0px -6% 0px'});
+cm.innerHTML=CH.map(c=>`<a href="#${c.id}" data-id="${c.id}"><span class="mono">${two(c.i+1)}</span><span class="t">${c.title}${zh(c)}</span><span class="mono dim">${c.place.split(/[,·]/)[0].trim()}</span></a>`).join('')+'<a class="all mono" href="#home">All chapters, full screen →</a>';
+function route(){clearInterval(heroT);closeLB();menu(false);setOver(false);cn.innerHTML='';
+  if(offScroll){removeEventListener('scroll',offScroll);offScroll=null;}
+  cm.querySelectorAll('a.cur').forEach(a=>a.classList.remove('cur'));
+  const h=location.hash.slice(1),a=byId[h]?'c':h.startsWith('index')?'index':h==='about'?'about':'',b=a==='c'?h:h.split('-')[1];
+  if(!window.TIMYAN_PHOTOS){app.innerHTML='<section class="page"><h1>Offline</h1><p>The photo list could not be loaded from the live site.</p></section>';return;}
+  if(a==='c'&&byId[b])chapter(byId[b]);else if(a==='index')indexView(b);else if(a==='about')about();else home();
+  document.querySelectorAll('[data-nav]').forEach(n=>n.dataset.nav===(a==='c'?'':a||'')?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
+  if(!(a==='index'&&b&&route.last==='index'))scrollTo({top:0,behavior:'instant'});route.last=a;
+  app.querySelectorAll('figure.ph').forEach(f=>io.observe(f));}
+addEventListener('hashchange',route);
+
+const lb=document.getElementById('lb');let set=[],at=0;
+function openLB(ref){set=[...app.querySelectorAll('figure.ph')].map(f=>f.dataset.ref);at=set.indexOf(ref);lb.classList.add('open');document.body.style.overflow='hidden';draw();lbx.focus();}
+function closeLB(){lb.classList.remove('open');document.body.style.overflow='';}
+function draw(){const r=set[at],c=WHERE[r];lbi.src=url(r);lbi.alt=CAP[r]||PH[r].title;
+  lbc.textContent=CAP[r]||(c?c.title:PH[r].title);
+  lbm.textContent=[c&&c.title,c&&c.place,exif(r),`${two(at+1)} / ${two(set.length)}`].filter(Boolean).join(' · ');}
+const step=d=>{at=(at+d+set.length)%set.length;draw();};
+app.addEventListener('click',e=>{const f=e.target.closest('figure.ph');if(f)openLB(f.dataset.ref);});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('figure.ph'))openLB(e.target.dataset.ref);});
+lbx.onclick=closeLB;lbp.onclick=()=>step(-1);lbn.onclick=()=>step(1);
+let tx=null,ty=0;
+lb.addEventListener('touchstart',e=>{if(e.touches.length!==1){tx=null;return;}tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+lb.addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);else if(dy>90&&dy>Math.abs(dx)*1.5)closeLB();},{passive:true});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+route();
+</script>
+</body>
+</html>
