@@ -4,6 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timyan — Photographs</title>
+<meta name="description" content="Photographer in Edmonton, Canada. I shoot in chapters: small stories from streets, coastlines, friends and one wedding.">
+<!-- link previews (Facebook, LinkedIn, messaging apps): crawlers need absolute URLs -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Timyan">
+<meta property="og:title" content="Timyan — Photographs">
+<meta property="og:description" content="Photographer in Edmonton, Canada. I shoot in chapters: small stories from streets, coastlines, friends and one wedding.">
+<meta property="og:url" content="https://timyanphotos.pages.dev/">
+<meta property="og:image" content="https://timyanphotos.pages.dev/assets/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lake Louise in winter, with snow-covered mountains behind the water">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
@@ -103,6 +116,12 @@ footer.site{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;p
 /* chapter */
 .cover{position:relative;height:100svh;min-height:520px;overflow:hidden;color:#fff;background:#000}
 .cover .img{position:absolute;inset:0;background-size:cover}
+/* covers: --img/--pos from cover/pos; on touch screens held upright (phones, tablets) --mimg/--mpos from mcover/mpos, when a chapter has them.
+   pointer:coarse keeps computers on the original covers even in a tall, narrow window. */
+.cover .img,.next .img{background-image:var(--img);background-position:var(--pos)}
+.slide{object-position:var(--pos);transform-origin:var(--pos)}
+@media(max-aspect-ratio:3/4) and (pointer:coarse){.cover .img,.next .img{background-image:var(--mimg,var(--img));background-position:var(--mpos,var(--pos))}
+  .slide{object-position:var(--mpos,var(--pos));transform-origin:var(--mpos,var(--pos))}}
 .cover h1{font-family:var(--serif);font-weight:400;font-size:clamp(4rem,14vw,13rem);line-height:.82;margin:10px 0 0 -.03em;letter-spacing:-.02em}
 .cover .meta{display:flex;gap:22px;flex-wrap:wrap;justify-content:flex-end;text-align:right}
 .cover .vz{position:absolute;z-index:2;top:96px;right:var(--pad);writing-mode:vertical-rl;font-size:clamp(2.6rem,7vw,6.5rem);line-height:1;letter-spacing:.12em;color:var(--ac);text-shadow:0 2px 30px rgba(0,0,0,.35)}
@@ -217,6 +236,9 @@ figcaption .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;opac
   .hc.on{transform:translateX(8px)}
   .shade{background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 62%,rgba(0,0,0,.65))}
   .hl h1{font-size:23vw}
+  /* list rows share the height left after the header (76px), the info line, a gap and the name (23vw); --n is the number of chapters */
+  .hc .t{font-size:clamp(.85rem,min(3.9svh,calc((100svh - 23vw - 190px - var(--n,16) * 3.2px) / (var(--n,16) * 1.14))),2.5rem)}
+  .hm{min-width:calc(100vw - 2 * var(--pad))}
   .hr{transition:opacity .35s}.home:has(.hl:focus-within) .hr,.home:has(.hl:focus) .hr{opacity:0;pointer-events:none}
 }
 
@@ -305,7 +327,7 @@ const CH=[
   intro:'I walked the beach west from the Palace Pier for the last forty minutes of a March day, while the light went from silver to orange. At two minutes past six <span class="k">the sun reached the sea</span>.',
   blocks:[['full','L27'],['row','L28','L29'],['row','L30','L31','L34'],['solo','L36','left'],['solo','L32','right'],['row','L33','L35'],['full','L37'],['row','L38','L39']]},
  {id:'class-of',title:'Class Of',zh:'毕业',genre:'Portrait',place:'Nanjing, Jiangsu',date:'Jun 2026',
-  bg:'#f3efe6',fg:'#151a22',ac:'#12408c',cover:'P37',
+  bg:'#f3efe6',fg:'#151a22',ac:'#12408c',cover:'P37',mcover:'P52',
   intro:'They had the lecture hall to themselves at ten in the morning and spent five minutes clowning around in the wooden seats before we went out under the trees. It was probably <span class="k">the last time</span> either of them sat in that room with nothing to write down.',
   blocks:[['full','P36'],['row','P37','P38'],['row','P41','P48'],['row','P49','P50'],['solo','P52','center'],['row','P75','P85','P123'],['row','P117','P118'],['row','P126','P128']]},
  {id:'rockies',title:'Rockies, in Winter',genre:'Landscape',place:'Banff, Alberta',date:'Nov 2026',
@@ -313,7 +335,7 @@ const CH=[
   intro:'I had two days in November, four hours’ drive from Edmonton. The lakes hadn’t frozen yet and still held <span class="k">that blue</span>, with snow on the roofs and along the roads. The first frame is a 25-second exposure before sunrise, and the last is the Banff Springs after dark, half a minute long.',
   blocks:[['full','L56'],['row','L40','L43'],['row','L42','L46'],['say','I also met two locals.'],['row','L44','L47'],['full','L48'],['row','L52','L53','L54'],['row','L50','L55'],['row','L49','L51'],['full','L45'],['solo','L41','center']]},
  {id:'aisle-nine',title:'Aisle Nine',zh:'宜家',genre:'Portrait',place:'Nanjing, Jiangsu',date:'Apr 2026',
-  bg:'#f1eee8',fg:'#17140f',ac:'#0b52a8',cover:'P194',pos:'50% 20%',
+  bg:'#f1eee8',fg:'#17140f',ac:'#0b52a8',cover:'P194',pos:'50% 20%',mpos:'54% 20%',
   intro:'We spent almost five hours at IKEA, from four in the afternoon until nearly nine. Outside we had the blue wall, the car park and the lawn. After dark we moved into the self-serve warehouse and <span class="k">borrowed a trolley</span>.',
   blocks:[['full','P166'],['row','P167','P168','P169'],['row','P171','P173'],['row','P175','P177','P178'],['say','Around five he swapped the leather jacket for a cardigan.'],['row','P179','P180','P182','P187'],['row','P189','P190','P191'],['solo','P193','left'],['row','P194','P195'],['strip','P196','P197','P198','P199','P200','P201','P202','P203','P204','P205']]},
  {id:'blue-hour',title:'Blue Hour',genre:'Portrait',place:'Nanjing, Jiangsu',date:'May 2026',
@@ -321,7 +343,7 @@ const CH=[
   intro:'It was nearly ten at night, and the tower behind them was lit all the way up. In that light every frame needed a long exposure, so they had to keep still. The last one took eight seconds, which is <span class="k">a long time to hold hands</span> without moving.',
   blocks:[['row','P15','P16','P17','P18']]},
  {id:'h-and-k',title:'H & K',zh:'囍',genre:'Wedding',place:'Hangzhou, Zhejiang',date:'Mar 2026',
-  bg:'#efe8dc',fg:'#2a211a',ac:'#a8402d',cover:'W16',pos:'50% 40%',
+  bg:'#efe8dc',fg:'#2a211a',ac:'#a8402d',cover:'W16',pos:'50% 40%',mcover:'W15',
   intro:'The cherry trees outside the windows were <span class="k">in full bloom</span> that day, so we spent the first hour with just the two of them, mostly by the glass. The cupcakes and the champagne tower came after five, and the speeches much later.',
   blocks:[['solo','W1','center'],['row','W2','W3','W4','W5'],['row','W6','W7','W8'],['say','At a quarter to five he kissed her hand.'],['row','W9','W10'],['row','W11','W12'],['full','W13'],['row','W15','W17','W18'],['full','W16'],['row','W19','W21']]},
  {id:'gilt',title:'Gilt',genre:'Portrait',place:'Studio, Nanjing',date:'May 2026',
@@ -452,20 +474,25 @@ cmb.onclick=e=>{e.stopPropagation();menu(cm.hidden);};
 addEventListener('click',e=>{if(!cm.hidden&&!cm.contains(e.target))menu(false);});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);});
 
+/* cover position and image as CSS variables (see the .cover .img rules) */
+const posv=c=>`--pos:${c.pos||'center'}`+(c.mpos?`;--mpos:${c.mpos}`:'');
+const coverv=c=>`--img:url('${url(c.cover)}');${posv(c)}`+(c.mcover?`;--mimg:url('${url(c.mcover)}')`:'');
+
 /* Home: one fixed screen. The chapter list drives the background; it also advances on its own when idle. */
 function home(){theme('#000','#efece6','#ff4a36');setOver(true);document.title='Timyan — Photographs';
   app.innerHTML=`<section class="home">
-    ${CH.map(c=>`<img class="slide" alt="" decoding="async" style="object-position:${c.pos||'center'};transform-origin:${c.pos||'center'}">`).join('')}
+    ${CH.map(c=>`<picture>${c.mcover?`<source media="(max-aspect-ratio:3/4) and (pointer:coarse)">`:''}<img class="slide" alt="" decoding="async" style="${posv(c)}"></picture>`).join('')}
     <div class="shade"></div>
     <div class="hl" tabindex="0"><h1>Timyan</h1>
       <p class="who">Photographer in Edmonton, Canada. I shoot in chapters, not albums: ${CH.length} small stories from streets, coastlines, friends and one wedding. <a href="#about">About me&nbsp;→</a></p></div>
-    <nav class="hr" aria-label="Chapters">
+    <nav class="hr" aria-label="Chapters" style="--n:${CH.length}">
       ${CH.map(c=>`<a class="hc" href="#${c.id}" data-i="${c.i}"><span class="mono">${two(c.i+1)}</span><span class="t">${c.title}${zh(c)}</span></a>`).join('')}
       <div class="hm mono" id="hm"></div>
     </nav></section>`;
   const slides=[...app.querySelectorAll('.slide')],rows=[...app.querySelectorAll('.hc')],hm=document.getElementById('hm'),nav=app.querySelector('.hr');
   let sel=0,tok=0,paused=false;
-  const prep=i=>{const im=slides[i];if(!im.getAttribute('src'))im.src=url(CH[i].cover);return im.decode().catch(()=>{});};
+  const prep=i=>{const im=slides[i],src=im.previousElementSibling;
+    if(!im.getAttribute('src')){if(src)src.srcset=url(CH[i].mcover);im.src=url(CH[i].cover);}return im.decode().catch(()=>{});};
   const show=async i=>{sel=i;const my=++tok,c=CH[i];
     rows.forEach((r,j)=>r.classList.toggle('on',j===i));
     hm.textContent=`${c.genre} · ${c.place} · ${c.date} · ${c.frames.length} frames →`;
@@ -478,13 +505,13 @@ function home(){theme('#000','#efece6','#ff4a36');setOver(true);document.title='
 function chapter(c){theme(c.bg,c.fg,c.ac);document.title=`${c.title} — Timyan`;const nx=CH[(c.i+1)%CH.length];
   app.innerHTML=`
   <div class="chap" id="chap">
-  <section class="cover"><div class="img" style="background-image:url('${url(c.cover)}');background-position:${c.pos||'center'}"></div>
+  <section class="cover"><div class="img" style="${coverv(c)}"></div>
     ${zh(c,'vz')}
     <div class="in"><div><span class="mono">Chapter ${two(c.i+1)} · ${c.genre}</span><h1>${c.title}</h1></div>
     <div class="meta mono"><span>${c.place}</span><span>${c.date}</span><span>${c.frames.length} frames</span></div></div></section>
   <section class="intro"><span class="mono dim">${c.place}<br>${c.date}</span><p>${c.intro}</p></section>
   ${c.blocks.map(block).join('')}
-  <a class="next" href="#${nx.id}"><div class="img" style="background-image:url('${url(nx.cover)}');background-position:${nx.pos||'center'}"></div>
+  <a class="next" href="#${nx.id}"><div class="img" style="${coverv(nx)}"></div>
     <div class="in"><span class="mono">Next · Chapter ${two(nx.i+1)}</span><b>${nx.title}${nx.zh?` <span class="zh" lang="zh" style="font-size:.4em;font-weight:600">${nx.zh}</span>`:''}</b><span class="mono">${nx.place}</span></div><span class="go" aria-hidden="true">→</span></a>
   </div><div class="prog" id="prog"></div><span class="hint mono" id="hint">Scroll or use ← → keys</span>
   ${foot()}`;
