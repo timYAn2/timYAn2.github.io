@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timyan — Photographs</title>
-<meta name="description" content="Photographer in Edmonton, Canada. I shoot in chapters: small stories from streets, coastlines, friends and one wedding.">
+<meta name="description" content="I live in Edmonton and take photos wherever I end up: streets, coastlines, friends and one wedding.">
 <!-- link previews (Facebook, LinkedIn, messaging apps): crawlers need absolute URLs -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Timyan">
 <meta property="og:title" content="Timyan — Photographs">
-<meta property="og:description" content="Photographer in Edmonton, Canada. I shoot in chapters: small stories from streets, coastlines, friends and one wedding.">
+<meta property="og:description" content="I live in Edmonton and take photos wherever I end up: streets, coastlines, friends and one wedding.">
 <meta property="og:url" content="https://timyanphotos.pages.dev/">
 <meta property="og:image" content="https://timyanphotos.pages.dev/assets/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -284,7 +284,7 @@ figcaption .n{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;opac
     <a href="#index" data-nav="index">Index</a>
     <a href="#about" data-nav="about">About</a>
     <span class="sep"></span>
-    <span class="soon" title="There is more to him than photographs. It is not ready yet.">rest of me<span class="ld" aria-hidden="true"></span></span>
+    <span class="soon" title="There’s more to me than photos. That part isn’t ready yet.">rest of me<span class="ld" aria-hidden="true"></span></span>
   </nav>
 </header>
 <div class="cm" id="cm" hidden></div>
@@ -307,8 +307,8 @@ const SITE='.';
 document.getElementById('mark').src=SITE+'/assets/timyan-ty-mark.svg';
 
 /* ------------------------------------------------------------------
-   CONTENT. Everything below is PLACEHOLDER copy: titles, places, dates,
-   captions and camera data are invented to look real. Replace freely.
+   CONTENT. Real copy, checked against the photos and the original files'
+   EXIF. Captions double as alt text. Don't invent facts: ask the author.
    Photo refs: S=Street, L=Landscapes, P=Portraits, W=Weddings + the
    number in the photo's current title on the live site.
    Blocks: full | row | solo(left/right/center) | strip | say
@@ -316,59 +316,59 @@ document.getElementById('mark').src=SITE+'/assets/timyan-ty-mark.svg';
 const CH=[
  {id:'red-ground',title:'Red Ground',zh:'满地红',genre:'Street',place:'Chaoshan, Guangdong',date:'Mar 2026',
   bg:'#150807',fg:'#f4e8e1',ac:'#ff4a36',cover:'S3',
-  intro:'By three in the afternoon the firecrackers had turned the square red from one wall to the other. People stood around in it talking and filming, stepping over the spent boxes. I shot for <span class="k">half an hour</span>, and in my last frame there is still smoke in front of the temple.',
+  intro:'A Monday afternoon in a Chaoshan village, and firecracker paper covered the square from wall to wall. People stood around in it chatting and filming, one man with three phones on a pole. I took about 140 photos in half an hour. The last one I kept is an old man splashing water on the paper that was <span class="k">still smoking</span>.',
   blocks:[['full','S3'],['say','Peace to the whole village.','合社平安'],['row','S1','S7'],['solo','S2','right'],['row','S5','S6'],['solo','S4','left'],['full','S8']]},
  {id:'garden',title:'Garden',zh:'园',genre:'Portrait',place:'Suzhou, Jiangsu',date:'Jun 2026',
   bg:'#0e1812',fg:'#e9efe6',ac:'#b9d3a4',cover:'P9',pos:'50% 60%',
-  intro:'She wore a white qipao and carried a round fan, and against the dark wood of the pavilions <span class="k">the dress looked lit from inside</span>. We started at a window just after four on a June afternoon and finished by the pond at half past five.',
+  intro:'She wore a white qipao with a flower in her hair, and against the dark wood of the pavilions <span class="k">the dress looked lit from inside</span>. We started at a window a little after four and finished by the pond at half past five. Early on she sat barefoot on the rocks by the water.',
   blocks:[['full','P8'],['row','P1','P2','P7'],['row','P4','P5','P6'],['full','P9'],['row','P10','P11','P12'],['row','P13','P14']]},
  {id:'last-light',title:'Last Light',genre:'Landscape',place:'Brighton, England',date:'Mar 2025',
   bg:'#1c110a',fg:'#f6e7d6',ac:'#ff8a3c',cover:'L38',
-  intro:'I walked the beach west from the Palace Pier for the last forty minutes of a March day, while the light went from silver to orange. At two minutes past six <span class="k">the sun reached the sea</span>.',
+  intro:'On a Saturday in March I walked west along the beach from the Palace Pier while the light went from silver to orange. I had the camera out for about half an hour, and four skaters stopped to pose for me on the way. Just after six <span class="k">the sun touched the sea</span>, with what’s left of the West Pier off to the right.',
   blocks:[['full','L27'],['row','L28','L29'],['row','L30','L31','L34'],['solo','L36','left'],['solo','L32','right'],['row','L33','L35'],['full','L37'],['row','L38','L39']]},
  {id:'class-of',title:'Class Of',zh:'毕业',genre:'Portrait',place:'Nanjing, Jiangsu',date:'Jun 2026',
   bg:'#f3efe6',fg:'#151a22',ac:'#12408c',cover:'P37',mcover:'P52',
-  intro:'They had the lecture hall to themselves at ten in the morning and spent five minutes clowning around in the wooden seats before we went out under the trees. It was probably <span class="k">the last time</span> either of them sat in that room with nothing to write down.',
+  intro:'Two of them in blue gowns, with a whole lecture hall to themselves. It was probably <span class="k">the last time</span> they’d sit there with nothing to write down. First they acted out every way to get through a long lecture: chin in hand, head on the desk, whispering, one pretending to strangle the other. Then we went out under the trees.',
   blocks:[['full','P36'],['row','P37','P38'],['row','P41','P48'],['row','P49','P50'],['solo','P52','center'],['row','P75','P85','P123'],['row','P117','P118'],['row','P126','P128']]},
  {id:'rockies',title:'Rockies, in Winter',genre:'Landscape',place:'Banff, Alberta',date:'Nov 2026',
   bg:'#0a1420',fg:'#e3ecf4',ac:'#7fc4ff',cover:'L41',
-  intro:'I had two days in November, four hours’ drive from Edmonton. The lakes hadn’t frozen yet and still held <span class="k">that blue</span>, with snow on the roofs and along the roads. The first frame is a 25-second exposure before sunrise, and the last is the Banff Springs after dark, half a minute long.',
+  intro:'Banff is about four hours from Edmonton, and I had two days there in November. Snow was already on the roofs and along the roads, but the lakes hadn’t frozen yet and were still <span class="k">that blue</span>. I started with a 25-second exposure before sunrise and finished at the Banff Springs after dark, with the shutter open for half a minute.',
   blocks:[['full','L56'],['row','L40','L43'],['row','L42','L46'],['say','I also met two locals.'],['row','L44','L47'],['full','L48'],['row','L52','L53','L54'],['row','L50','L55'],['row','L49','L51'],['full','L45'],['solo','L41','center']]},
  {id:'aisle-nine',title:'Aisle Nine',zh:'宜家',genre:'Portrait',place:'Nanjing, Jiangsu',date:'Apr 2026',
   bg:'#f1eee8',fg:'#17140f',ac:'#0b52a8',cover:'P194',pos:'50% 20%',mpos:'54% 20%',
-  intro:'We spent almost five hours at IKEA, from four in the afternoon until nearly nine. Outside we had the blue wall, the car park and the lawn. After dark we moved into the self-serve warehouse and <span class="k">borrowed a trolley</span>.',
-  blocks:[['full','P166'],['row','P167','P168','P169'],['row','P171','P173'],['row','P175','P177','P178'],['say','Around five he swapped the leather jacket for a cardigan.'],['row','P179','P180','P182','P187'],['row','P189','P190','P191'],['solo','P193','left'],['row','P194','P195'],['strip','P196','P197','P198','P199','P200','P201','P202','P203','P204','P205']]},
+  intro:'We spent almost five hours at IKEA, from four in the afternoon until nearly nine. Outside we used whatever we could find: the big blue wall, the stairs, the car park and the lawn. After dark we moved into the self-serve warehouse, <span class="k">borrowed a trolley</span>, and he folded himself into it.',
+  blocks:[['full','P166'],['row','P167','P168','P169'],['row','P171','P173'],['row','P175','P177','P178'],['say','Around five he swapped the leather jacket for a grey cardigan, and we moved to the grass.'],['row','P179','P180','P182','P187'],['row','P189','P190','P191'],['solo','P193','left'],['row','P194','P195'],['strip','P196','P197','P198','P199','P200','P201','P202','P203','P204','P205']]},
  {id:'blue-hour',title:'Blue Hour',genre:'Portrait',place:'Nanjing, Jiangsu',date:'May 2026',
   bg:'#060b1c',fg:'#dfe6fb',ac:'#ffb057',cover:'P17',pos:'50% 88%',
-  intro:'It was nearly ten at night, and the tower behind them was lit all the way up. In that light every frame needed a long exposure, so they had to keep still. The last one took eight seconds, which is <span class="k">a long time to hold hands</span> without moving.',
+  intro:'It was nearly ten at night, and the tower behind them was lit all the way up. In that light every frame needed a long exposure, so they had to hold still for each one. The last took eight seconds, which is <span class="k">a long time to hold hands</span> without moving.',
   blocks:[['row','P15','P16','P17','P18']]},
  {id:'h-and-k',title:'H & K',zh:'囍',genre:'Wedding',place:'Hangzhou, Zhejiang',date:'Mar 2026',
   bg:'#efe8dc',fg:'#2a211a',ac:'#a8402d',cover:'W16',pos:'50% 40%',mcover:'W15',
-  intro:'The cherry trees outside the windows were <span class="k">in full bloom</span> that day, so we spent the first hour with just the two of them, mostly by the glass. The cupcakes and the champagne tower came after five, and the speeches much later.',
+  intro:'The cherry trees outside the windows were <span class="k">in full bloom</span>, so for the first hour it was just the two of them and me, mostly by the glass. The cupcakes and the champagne tower came after five. The speeches came much later, and he read his off a sheet of paper.',
   blocks:[['solo','W1','center'],['row','W2','W3','W4','W5'],['row','W6','W7','W8'],['say','At a quarter to five he kissed her hand.'],['row','W9','W10'],['row','W11','W12'],['full','W13'],['row','W15','W17','W18'],['full','W16'],['row','W19','W21']]},
  {id:'gilt',title:'Gilt',genre:'Portrait',place:'Studio, Nanjing',date:'May 2026',
   bg:'#191106',fg:'#f5e6c8',ac:'#f0b545',cover:'P21',pos:'50% 22%',
-  intro:'This one was a costume shoot on a May evening. She came as someone made mostly of gold, and the studio had a set with white columns and gold drapes, and <span class="k">a small library</span> with an old telephone.',
+  intro:'A costume shoot in a studio on a May evening. She came as someone made mostly of gold, with a golden staff and a bunch of grapes. The studio had a set with white columns and gold drapes, and <span class="k">a small library</span> with an old telephone.',
   blocks:[['row','P19','P20','P21']]},
  {id:'north-harbour',title:'North Harbour',zh:'港',genre:'Landscape',place:'Iceland',date:'Jul – Aug 2026',
   bg:'#0b151c',fg:'#e2eaee',ac:'#e8553b',cover:'L62',
-  intro:'I photographed two harbours nine days apart. Reykjavík came first, on a bright afternoon at the end of July with the tour boats tied up and the Coast Guard in. Then Stykkishólmur at eight in the evening, when in August <span class="k">the light still has two hours to go</span>.',
+  intro:'Two harbours, nine days apart. Reykjavík came first, on a bright afternoon at the end of July with the tour boats tied up and the Coast Guard in. I was in Stykkishólmur at eight in the evening, which in an Icelandic August still leaves <span class="k">two more hours of light</span>.',
   blocks:[['full','L57'],['row','L58','L59'],['solo','L60','right'],['full','L61'],['row','L62','L63'],['solo','L64','left'],['solo','L65','center']]},
  {id:'deep-green',title:'Deep Green',zh:'深绿',genre:'Landscape',place:'Iceland · Sweden · Latvia',date:'Jul – Aug 2026',
   bg:'#0a120c',fg:'#e3ebe2',ac:'#d9b45a',cover:'L79',
-  intro:'In Iceland I kept stopping for the green: knee-high grass under a basalt wall, a path worn through a field, a white plane lying in a valley. The week before, in Sweden, it was <span class="k">a darker green</span>, in a long avenue of trees and on a lake with a floating diving tower. The last frame is from Riga.',
+  intro:'In Iceland I kept stopping for the green, from long grass under a basalt wall to a white plane lying in a valley with a path worn up to it. A week earlier in Sweden the green was <span class="k">darker</span>, in a long avenue of trees and on a lake with kids on a floating diving tower. The dog in the bike basket was in Riga.',
   blocks:[['full','L77'],['row','L78','L80'],['solo','L79','center'],['row','L74','L75'],['solo','L76','left']]},
  {id:'afterglow',title:'Afterglow',zh:'余晖',genre:'Landscape',place:'Türkiye · Iceland',date:'Jul – Aug 2026',
   bg:'#1d1410',fg:'#f7e9dc',ac:'#f08c6a',cover:'L72',
-  intro:'Most evenings in Istanbul I ended up by the water around eight, watching the sun go down behind the old city while the ferries crossed in front of it. The other two frames are a sunrise over Cappadocia with the balloons already up, and a sunset in Iceland at <span class="k">a quarter past ten at night</span>.',
+  intro:'Most evenings in Istanbul I ended up by the water around eight, watching the sun go down behind the old city while the ferries crossed in front of it. Later in the trip I caught one sunrise over Cappadocia, with the balloons already up, and one sunset in Iceland at <span class="k">a quarter past ten at night</span>.',
   blocks:[['full','L66'],['row','L67','L68'],['row','L69','L70'],['solo','L71','right'],['full','L72'],['solo','L73','center']]},
  {id:'open-water',title:'Open Water',zh:'海',genre:'Landscape',place:'Türkiye · Sweden · Iceland',date:'Jul – Aug 2026',
   bg:'#08131c',fg:'#dde9f0',ac:'#5fc9c2',cover:'L85',
-  intro:'I spent the first evening of the trip by the Bosphorus, watching the ferries. After that I kept finding water, whether it was the lagoon at Ölüdeniz seen from high up at breakfast time or Stockholm’s waterfront at nine at night. In Iceland it was a row of <span class="k">seals lying flat on the rocks</span>.',
+  intro:'I spent the first evening of the trip by the Bosphorus, watching the ferries. After that I kept finding water, from the lagoon at Ölüdeniz at breakfast time to Stockholm’s waterfront at nine at night. In Iceland it was <span class="k">seals lying flat on the rocks</span>.',
   blocks:[['full','L81'],['row','L82','L83'],['solo','L84','left'],['full','L85'],['row','L86','L87'],['row','L88','L89']]},
  {id:'side-streets',title:'Side Streets',zh:'巷',genre:'Street',place:'Türkiye · Sweden · Iceland',date:'Jul – Aug 2026',
   bg:'#dcdfe0',fg:'#15181a',ac:'#2f6f8f',cover:'S9',
-  intro:'Three cities on foot. In Istanbul, Galatasaray’s red and yellow was still strung over İstiklal, and the cats had the doorways. In Stockholm’s old town I found a lane with nobody in it at half past seven in the evening, and in Reykjavík <span class="k">the pond had more swans than people</span>.',
+  intro:'Three cities on foot. In Istanbul, Galatasaray’s red and yellow was still hanging over İstiklal, and the cats had the doorways. In Stockholm’s old town I found a lane with nobody in it at half past seven in the evening, and in Reykjavík <span class="k">the pond had more swans than people</span>.',
   blocks:[['full','S9'],['row','S10','S11'],['solo','S12','right'],['row','S13','S14'],['row','S15','S16'],['row','S17','S18'],['solo','S19','left'],['solo','S20','center']]},
  {id:'grey-sea',title:'Grey Sea',genre:'Landscape',place:'Dublin Bay, Ireland',date:'Mar 2025',
   bg:'#1a2428',fg:'#dfe6e6',ac:'#4fb3d9',cover:'L22',
@@ -376,59 +376,66 @@ const CH=[
   blocks:[['full','L9'],['row','L10','L15'],['row','L14','L22'],['full','L16'],['row','L18','L21'],['solo','L13','right']]},
  {id:'in-between',title:'In Between',genre:'Travel',place:'Tokyo · London · wherever',date:'2025 – 2026',
   bg:'#e9e8e4',fg:'#161616',ac:'#c2410c',cover:'L6',
-  intro:'Some frames never fit a chapter. These come from London on a March morning, from Mount Fuji before sunrise in December and Tokyo three days later, and from <span class="k">one evening in July</span> that I spent on the clouds.',
+  intro:'Some frames never fit a chapter, and I keep them anyway. These are from London in March, Mount Fuji before sunrise in December and Tokyo three days later, and the clouds on <span class="k">one evening in July</span>.',
   blocks:[['solo','L23','center'],['full','L6'],['row','L7','L8'],['solo','L25','left'],['say','I looked up for half an hour.'],['row','L1','L2','L3'],['row','L4','L5']]},
 ];
 const CAP={
- S3:'The crowd at the stage, standing on everything the firecrackers left behind.',
- S2:'A man in a denim jacket picks his way between the spent fireworks.',
- S4:'Outside the temple, a man sits on his motorbike with his sunglasses on and red paper under the tyres.',
- S8:'An old man carries a bucket through the smoke in front of the temple.',
- L9:'The light at the end of the pier was already on at ten to six.',
+ S3:'The crowd at the stage with their phones up, standing on everything the firecrackers left behind.',
+ S1:'Someone in yellow up on a roof, right above a banner that bans selling fireworks.',
+ S7:'A man in a white shirt filming with three phones on one pole.',
+ S2:'A row of firework boxes joined by one red fuse, and a man in a denim jacket walking right past them.',
+ S4:'Outside the temple, a man in sunglasses sits on his motorbike with red paper under the tyres.',
+ S8:'An old man with a bucket and a ladle, putting out the smoking paper in front of the temple.',
+ L9:'The light at the end of the pier was already on, and it wasn’t even six.',
  L15:'A bird crossed the frame while I was photographing the waves.',
  L16:'Three people on a bench, looking at the same grey water I was.',
  L13:'Two blue benches by the water, and nobody on them.',
- P8:'She stands at the far end of the courtyard, small between the dark pillars.',
- P9:'I took the same frame a minute later, after she lifted the fan.',
- L27:'The Palace Pier at half past five, while the sea was still blue.',
- L36:'Four skaters under the pier who stopped for one photo.',
- L32:'Me at arm’s length, a quarter to six.',
- L37:'Two people walking the waterline a few minutes before sunset.',
+ P8:'She’s small at the far end of the courtyard, between the dark pillars.',
+ P9:'The same frame half a minute later, after she lifted the fan.',
+ L27:'The Palace Pier while the sea was still blue.',
+ L36:'Four skaters by the pier, all happy to be in a photo.',
+ L32:'Me, hood up, at arm’s length.',
+ L37:'Two people walking along the waterline a few minutes before the sun went down.',
  P36:'Chins in their hands, the way you sit when a lecture runs long.',
- P52:'The last frame inside, at ten past ten.',
- L56:'Mid-afternoon on the second day. The dock was empty, and so was the lake.',
- L48:'The road in mid-afternoon, with snow along both edges and none in the middle.',
+ P48:'One of them pretending to strangle the other, and both of them laughing.',
+ P49:'Both of them whispering at the same time.',
+ P52:'Heads together, the last photo before we went outside.',
+ L56:'The second afternoon. The dock was empty, and so was the lake.',
+ L44:'The first local, a squirrel in the snow.',
+ L47:'The second local, a raven on an orange railing next to the garbage sign.',
+ L48:'Snow along both edges of the road and none in the middle.',
  L45:'The Chateau from across Lake Louise, with the ski runs already white behind it.',
- L41:'Lake Louise before noon, the glacier at the far end and the water still open.',
- P166:'Four in the afternoon, against the blue wall under the 宜家家居 sign.',
- P193:'Ten past eight, under the exit sign, before we went into the warehouse.',
+ L41:'Lake Louise, with the glacier at the far end and the water still open.',
+ P166:'Where we started, against the blue wall under the 宜家家居 sign.',
+ P193:'Under the exit sign, just before we went into the warehouse.',
  P194:'He sits folded into a shopping trolley between the shelves.',
- W1:'A quarter past four, the first frame of the day, taken from across the room.',
- W13:'The dessert table at five, before anyone had touched it.',
+ W1:'The first photo of the day, taken from across the room.',
+ W13:'The dessert table, before anyone had touched it.',
  W16:'Pouring the champagne together, both of them watching the top glass.',
- L57:'Reykjavík’s old harbour at half past two, the tour boats all in.',
+ L57:'Reykjavík’s old harbour, with the tour boats all in.',
  L60:'An old boat tied up in front of Harpa, the concert hall.',
- L61:'Stykkishólmur at ten to eight, with the lighthouse up on its island.',
- L64:'The town and its white church behind the harbour, a quarter past eight.',
- L65:'A boat heading out of the harbour at twenty past eight.',
- L77:'Long grass under the basalt wall, the first of August.',
- L79:'A white plane lying in a green valley, a few minutes before four.',
+ L61:'Stykkishólmur, with the lighthouse up on its island.',
+ L64:'The town and its white church behind the harbour.',
+ L65:'A boat heading out of the harbour with two hours of daylight left.',
+ L77:'Long grass under the basalt wall.',
+ L79:'A white plane lying in a green valley, with a path worn right up to it.',
  L74:'A long avenue of trees in Sweden.',
- L75:'Children on a floating diving platform on a lake in Sweden.',
+ L75:'Kids on a floating diving tower on a lake in Sweden.',
  L76:'In Riga, a woman with her bike and a small dog sitting up in the front basket.',
- L66:'Ten past eight on the first evening, the sun almost down beside the lighthouse.',
+ L66:'The first evening, with the sun almost down beside the lighthouse.',
  L71:'At eight the sun came in low enough to light every bottle on the shelf.',
- L72:'Cappadocia just before six in the morning, with the balloons already up and the sun over the ridge.',
+ L72:'Cappadocia just before six in the morning, with the balloons already up and an old red car on the hill. Its number plate says JAKUZI CAR.',
  L73:'Somewhere on the west coast, the sun going down beside a flat-topped mountain.',
  L81:'The Bosphorus from up high, with a ferry heading out past the island.',
- L84:'The next night, a little before nine, with the ferries lit up at the pier.',
- L85:'Ölüdeniz from high above, twenty to nine in the morning.',
- S9:'İstiklal at half past four on the first afternoon, under the pennants.',
+ L84:'The next night, with the ferries lit up at the pier.',
+ L85:'Ölüdeniz from high above, early in the morning.',
+ S9:'İstiklal on my first afternoon, under Galatasaray’s pennants.',
  S12:'Two men out on a rooftop, with the city and the water behind them.',
  S19:'Swans and geese at the pond in Reykjavík, and someone’s white socks.',
  S20:'A pink corner building at a quarter to ten at night, still light enough to see the colour.',
- L23:'Checking which way was south on a London pavement.',
- L6:'Mount Fuji at twenty past six on a December morning, before the sun was up.',
+ L23:'Checking which way was south on a pavement in Greenwich.',
+ L6:'Mount Fuji on a December morning, before the sun was up.',
+ L25:'The City of London from across the Thames on a bright March morning.',
 };
 
 /* ---------- data wiring ---------- */
@@ -484,7 +491,7 @@ function home(){theme('#000','#efece6','#ff4a36');setOver(true);document.title='
     ${CH.map(c=>`<picture>${c.mcover?`<source media="(max-aspect-ratio:3/4) and (pointer:coarse)">`:''}<img class="slide" alt="" decoding="async" style="${posv(c)}"></picture>`).join('')}
     <div class="shade"></div>
     <div class="hl" tabindex="0"><h1>Timyan</h1>
-      <p class="who">Photographer in Edmonton, Canada. I shoot in chapters, not albums: ${CH.length} small stories from streets, coastlines, friends and one wedding. <a href="#about">About me&nbsp;→</a></p></div>
+      <p class="who">I live in Edmonton and take photos wherever I end up. ${CH.length} chapters so far, from streets, coastlines, friends and one wedding. <a href="#about">About me&nbsp;→</a></p></div>
     <nav class="hr" aria-label="Chapters" style="--n:${CH.length}">
       ${CH.map(c=>`<a class="hc" href="#${c.id}" data-i="${c.i}"><span class="mono">${two(c.i+1)}</span><span class="t">${c.title}${zh(c)}</span></a>`).join('')}
       <div class="hm mono" id="hm"></div>
@@ -543,12 +550,13 @@ function indexView(f){theme('#f4f2ed','#141413','#c2410c');document.title='Index
 
 function about(){theme('#ecebe6','#151514','#c2410c');document.title='About — Timyan';
   app.innerHTML=`<section class="page"><h1>About</h1><div class="about">
-    <div><img src="${SITE}/assets/about-portrait.webp" width="2000" height="1333" alt="Timyan smiling by a lake, with snow-covered mountains behind him" decoding="async" style="display:block;width:100%;height:auto"><p class="mono dim" style="margin-top:10px">Self-portrait, arm’s length.</p></div>
-    <div><p class="lede">I’m Timyan, a photographer based in Edmonton. I shoot streets, people, coastlines and the occasional wedding, and I’m mostly interested in what happens just after the obvious picture.</p>
-      <div class="body"><p>I’m drawn to natural expressions, quiet gestures and the details that give a moment its character. I’d rather come home with eight frames that belong together than eighty that don’t, which is why this site is organised by chapter and not by genre.</p>
-      <p>You’re looking at roughly a third of me. The other two-thirds are still rendering, and they involve fewer cameras and a lot more undo.</p></div>
+    <div><img src="${SITE}/assets/about-portrait.webp" width="2000" height="1333" alt="Timyan smiling by a lake, with snow-covered mountains behind him" decoding="async" style="display:block;width:100%;height:auto"><p class="mono dim" style="margin-top:10px">Me, at arm’s length.</p></div>
+    <div><p class="lede">I’m Timyan. I live in Edmonton, and my camera comes with me almost everywhere.</p>
+      <div class="body"><p>I’ve been up before six for the balloons over Cappadocia and stayed on a beach in Brighton until the sun touched the sea. One shoot at IKEA took almost five hours, from the blue wall outside to the self-serve warehouse after dark.</p>
+      <p>You’re looking at roughly a third of me. The other two-thirds are still rendering, and they involve fewer cameras and a lot more undo.</p>
+      <p>I’m still learning, and I want each new chapter to be better than the last. Along the way I’m looking forward to meeting new people, and I hope you’re one of them.</p></div>
       <dl class="facts mono"><dt>Based</dt><dd>Edmonton, Canada</dd>
-        <dt>Route so far</dt><dd class="route"><span>Guangdong</span><span>Suzhou</span><span>Dublin</span><span>Brighton</span><span>London</span><span>Tokyo</span><span>Banff</span><span>Edmonton</span></dd>
+        <dt>Photographed in</dt><dd>Canada · China · England · Iceland · Ireland · Japan · Latvia · Sweden · Türkiye</dd>
         <dt>Camera</dt><dd>Sony α7C II · 16 / 55 / 28–200</dd>
         <dt>Available for</dt><dd>Portraits · Weddings · Editorial</dd>
         <dt>Write to</dt><dd><a href="mailto:akazhengyi@gmail.com">akazhengyi@gmail.com</a></dd></dl>
